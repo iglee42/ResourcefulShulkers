@@ -1,4 +1,12 @@
 ------------------------------------------------------
+Version 1.0.0-ht2
+------------------------------------------------------
+
+### If you were using beta please backup your world and delete the old resourceful shulkers config folder !
+
+- Fix recipe sync (Thanks to @BideoGemu) (#2)
+
+------------------------------------------------------
 Version 1.21.1-1.0.0-ht1
 ------------------------------------------------------
 
