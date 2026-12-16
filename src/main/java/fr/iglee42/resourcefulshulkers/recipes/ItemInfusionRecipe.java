@@ -304,7 +304,7 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
             buf.writeCollection(recipe.pedestalsIngredients(), (b, i) -> i.toNetwork(b));
             buf.writeInt(recipe.auraConsumed());
             buf.writeNbt(recipe.resultNbt());
-            buf.writeRegistryId(ForgeRegistries.ENTITY_TYPES, recipe.resultEntity());
+            buf.writeId(BuiltInRegistries.ENTITY_TYPE, recipe.resultEntity());
         }
     }
 }

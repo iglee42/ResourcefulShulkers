@@ -292,7 +292,7 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
                 buf.writeCollection(recipe.baseEntityValues, FriendlyByteBuf::writeUtf);
             }
             buf.writeCollection(recipe.allowedBiomesValues, FriendlyByteBuf::writeUtf);
-            buf.writeRegistryId(ForgeRegistries.ITEMS, recipe.particle);
+            buf.writeRegistryIdUnsafe(ForgeRegistries.ITEMS, recipe.particle);
             buf.writeInt(recipe.auraConsumed());
             buf.writeInt(recipe.minY());
             buf.writeInt(recipe.maxY());
