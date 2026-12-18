@@ -49,7 +49,7 @@ public abstract class StructuredBlock extends Block implements EntityBlock {
         if (entity) {
             return ctx.getLevel().getEntities((Entity) null, box, e -> true).isEmpty();
         }
-        return BlockPos.betweenClosedStream(box).allMatch(pos -> ctx.getLevel().getBlockState(pos).canBeReplaced(ctx));
+        return BlockPos.betweenClosedStream(ctx.getClickedPos().offset(-1,0,-1), ctx.getClickedPos().offset(1,2,1)).allMatch(pos -> ctx.getLevel().getBlockState(pos).canBeReplaced(ctx));
     }
 
     @Override
