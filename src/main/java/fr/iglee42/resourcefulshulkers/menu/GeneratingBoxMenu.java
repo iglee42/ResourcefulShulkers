@@ -5,6 +5,7 @@ import fr.iglee42.resourcefulshulkers.blocks.entites.GeneratingBoxBlockEntity;
 import fr.iglee42.resourcefulshulkers.menu.slot.UpgradeItemHandlerSlot;
 import fr.iglee42.resourcefulshulkers.registries.RSBlocks;
 import fr.iglee42.resourcefulshulkers.registries.RSBlockEntities;
+import fr.iglee42.resourcefulshulkers.utils.CommonUtils;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
@@ -82,12 +83,12 @@ public class GeneratingBoxMenu extends AbstractContainerMenu {
 
         //MOVE FROM BE
         if (index >= TE_INVENTORY_FIRST_SLOT_INDEX && index < VANILLA_FIRST_SLOT_INDEX){
-            if (!moveItemStackTo(sourceStack,VANILLA_FIRST_SLOT_INDEX, VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT,false))
+            if (!CommonUtils.moveItemStackTo(this,sourceStack,VANILLA_FIRST_SLOT_INDEX, VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT,false))
                 return ItemStack.EMPTY;
         }
         //MOVE TO BE
         else if (index >= VANILLA_FIRST_SLOT_INDEX && index < VANILLA_FIRST_SLOT_INDEX+VANILLA_SLOT_COUNT) {
-            if (!moveItemStackTo(sourceStack,TE_INVENTORY_FIRST_SLOT_INDEX, TE_INVENTORY_FIRST_SLOT_INDEX + TE_INSERTABLE_INVENTORY_SLOT_COUNT,false))
+            if (!CommonUtils.moveItemStackTo(this,sourceStack,TE_INVENTORY_FIRST_SLOT_INDEX, TE_INVENTORY_FIRST_SLOT_INDEX + TE_INSERTABLE_INVENTORY_SLOT_COUNT,false))
                 return ItemStack.EMPTY;
         } else {
             return ItemStack.EMPTY;
