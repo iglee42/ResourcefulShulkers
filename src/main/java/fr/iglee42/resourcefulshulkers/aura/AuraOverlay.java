@@ -44,6 +44,7 @@ public class AuraOverlay implements IGuiOverlay {
 
     @Override
     public void render(ForgeGui forgeGui, GuiGraphics gui, float partialTick, int screenWidth, int screenHeight) {
+        if (!RSClientConfig.SHOW_AURA_BAR.get()) return;
         Anchor anchor = getAnchor();
         int baseX = anchor.getSerializedName().contains("left") ? 0 : screenWidth - BAR_WIDTH;
         int baseY = anchor.getSerializedName().contains("top") ? 0 : (anchor.getSerializedName().contains("middle") ? (screenHeight - BAR_HEIGHT) / 2 : screenHeight - BAR_HEIGHT - 2);
