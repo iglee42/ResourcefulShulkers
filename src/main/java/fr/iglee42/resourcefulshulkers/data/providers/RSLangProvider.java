@@ -62,8 +62,9 @@ public class RSLangProvider extends LanguageProvider {
         add("tooltip.resourcefulshulkers.purpur_target.2","Can be _targeted_ by only _one_ shulker at the same time");
 
         add("tooltip.resourcefulshulkers.shulker_infuser","_Right click_ to _start_ a craft");
-        add("tooltip.resourcefulshulkers.shulker_infuser.1","_Sneak + Right Click_ to _display_ the position of _pedestals_");
-        add("tooltip.resourcefulshulkers.shulker_infuser.2","Consumes _aura_ to _keep_ shulker with _no AI_");
+        add("tooltip.resourcefulshulkers.shulker_infuser.1","A _redstone signal_ (continuous or not) can also _start_ a craft");
+        add("tooltip.resourcefulshulkers.shulker_infuser.2","_Sneak + Right Click_ to _display_ the position of _pedestals_");
+        add("tooltip.resourcefulshulkers.shulker_infuser.3","Consumes _aura_ to _keep_ shulker with _no AI_");
 
         add("tooltip.resourcefulshulkers.shulker_absorber", "Place a _shulker_ on it to generate _aura_");
         add("tooltip.resourcefulshulkers.shulker_absorber.1", "A _shulker_ produce _%s aura_");
