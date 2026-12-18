@@ -1,4 +1,15 @@
 ------------------------------------------------------
+Version 1.21.1-1.0.1
+------------------------------------------------------
+
+### If you were using beta please backup your world and delete the old resourceful shulkers config folder !
+
+- Fix crashes
+- Shulkers can now longer be picked up if they are used on a machine
+- Add a keybind to toggle the aura bar (Default: Unbound)
+- Blocks of the mods can be automated
+- Fix 3x3 blocks placement
+------------------------------------------------------
 Version 1.21.1-1.0.0
 ------------------------------------------------------
 
