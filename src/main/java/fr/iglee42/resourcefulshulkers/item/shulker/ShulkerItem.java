@@ -71,9 +71,11 @@ public abstract class ShulkerItem extends Item {
 
     @SubscribeEvent
     public static void entityInteract(PlayerInteractEvent.EntityInteract event) {
-        if (event.getTarget().getType() == EntityType.SHULKER && event.getEntity().isCrouching()){
-            event.getEntity().addItem(new ItemStack(RSItems.SHULKER.get()));
-            event.getTarget().remove(Entity.RemovalReason.KILLED);
-        }
+        if (event.getLevel().isClientSide()) return;
+        if (event.getTarget().getType() != EntityType.SHULKER) return;
+        if (!event.getEntity().isCrouching()) return;
+        if (event.getTarget().getPersistentData().getBoolean("rs_locked")) return;
+        event.getEntity().addItem(new ItemStack(RSItems.SHULKER.get()));
+        event.getTarget().remove(Entity.RemovalReason.KILLED);
     }
 }
