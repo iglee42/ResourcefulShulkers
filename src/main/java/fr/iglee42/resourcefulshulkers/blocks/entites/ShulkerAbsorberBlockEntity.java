@@ -41,14 +41,13 @@ public class ShulkerAbsorberBlockEntity extends SecondBlockEntity {
         SecondBlockEntity.tick(level,pos,state,this);
         if (level.isClientSide) return;
         Vec3 posi = Vec3.atCenterOf(pos.above());
-        if (progress > 0) {
-            if (getCurrentTarget().getType().equals(EntityType.SHULKER)) {
-                spawnRotatedParticle((ServerLevel) level, new ItemParticleOption(ParticleTypes.ITEM, Items.SHULKER_SHELL.getDefaultInstance()),posi, new Vec3(0.5,0,0), new Vec3(1.5, -1, 0),0);
-                if (progress > 2) {
-                    spawnRotatedParticle((ServerLevel) level, ParticleTypes.END_ROD, posi, new Vec3(0.7,2,0), new Vec3(0, 320 - posi.y, 0),16);
-                }
-            }
-        }
+        if (getCurrentTarget() == null) return;
+        if (progress <= 0) return;
+        if (!getCurrentTarget().getType().equals(EntityType.SHULKER)) return;
+        spawnRotatedParticle((ServerLevel) level, new ItemParticleOption(ParticleTypes.ITEM, Items.SHULKER_SHELL.getDefaultInstance()), posi, new Vec3(0.5, 0, 0), new Vec3(1.5, -1, 0), 0);
+
+        if (progress > 2)
+            spawnRotatedParticle((ServerLevel) level, ParticleTypes.END_ROD, posi, new Vec3(0.7, 2, 0), new Vec3(0, 320 - posi.y, 0), 16);
     }
 
 
@@ -75,9 +74,12 @@ public class ShulkerAbsorberBlockEntity extends SecondBlockEntity {
         if (level.isClientSide) return;
         ShulkerAuraManager manager = ShulkerAuraManager.get(level);
 
-        if (manager.insertAura(blockPos, RSServerConfig.ABSORBER_AURA.getAsInt(), true) >= RSServerConfig.ABSORBER_AURA.get() && getCurrentTarget() != null && getCurrentTarget().getType() == EntityType.SHULKER){
+        if (manager.insertAura(blockPos, RSServerConfig.ABSORBER_AURA.getAsInt(), true) >= RSServerConfig.ABSORBER_AURA.get()
+                && getCurrentTarget() != null
+                && getCurrentTarget().getType() == EntityType.SHULKER){
             progress++;
             ((Shulker)getCurrentTarget()).setNoAi(true);
+            getCurrentTarget().getPersistentData().putBoolean("rs_locked", true);
             level.sendBlockUpdated(blockPos,blockState,blockState,Block.UPDATE_CLIENTS);
             if (progress == RSServerConfig.ABSORBER_DURATION.getAsInt()){
                 manager.insertAura(blockPos, RSServerConfig.ABSORBER_AURA.getAsInt(), false);

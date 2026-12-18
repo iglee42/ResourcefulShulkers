@@ -41,12 +41,18 @@ public class ShulkerInfuserBlockEntity extends SecondBlockEntity {
         if (recipe == null && level.getBestNeighborSignal(pos) > 0){
             recipe = findRecipe().orElse(null);
         }
-        if (recipe == null) return;
+        if (recipe == null){
+            releaseEntity();
+            return;
+        }
         if (!recipe.canContinue(level, pos, state, progress, this)) {
             progress = 0;
             recipe = null;
+            releaseEntity();
             return;
         }
+
+        getCurrentTarget().getPersistentData().putBoolean("rs_locked", true);
 
         recipe.tick(level, pos, state, progress, this);
         progress++;
@@ -58,6 +64,11 @@ public class ShulkerInfuserBlockEntity extends SecondBlockEntity {
         progress = 0;
         recipe = null;
 
+    }
+
+    private void releaseEntity(){
+        if (getCurrentTarget() != null && getCurrentTarget().getPersistentData().getBoolean("rs_locked"))
+            getCurrentTarget().getPersistentData().remove("rs_locked");
     }
 
     @Override

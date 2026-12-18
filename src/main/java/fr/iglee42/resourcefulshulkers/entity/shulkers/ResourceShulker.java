@@ -37,8 +37,10 @@ public class ResourceShulker extends CustomShulker{
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (level().isClientSide()) return InteractionResult.PASS;
         if (!player.isCrouching()) return InteractionResult.PASS;
         if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
+        if (getPersistentData().getBoolean("rs_locked")) return InteractionResult.PASS;
         if (definition().registration().shulkerItem() == null) return InteractionResult.PASS;
         ItemStack stack = definition().registration().shulkerItem().get().getDefaultInstance();
         if (!player.getInventory().add(stack))
