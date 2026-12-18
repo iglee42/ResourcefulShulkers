@@ -33,6 +33,7 @@ public class AuraOverlay implements LayeredDraw.Layer {
 
     @Override
     public void render(GuiGraphics gui, DeltaTracker deltaTracker) {
+        if (!RSClientConfig.SHOW_AURA_BAR.getAsBoolean()) return;
         Anchor anchor = getAnchor();
         int baseX = anchor.getSerializedName().contains("left") ? 0 : gui.guiWidth() - BAR_WIDTH;
         int baseY = anchor.getSerializedName().contains("top") ? 0 : (anchor.getSerializedName().contains("middle") ? (gui.guiHeight() - BAR_HEIGHT) / 2 : gui.guiHeight() - BAR_HEIGHT - 2);
