@@ -177,7 +177,7 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
         }
         if (!matchIngredients(pedestalsIngredients, input.getPedestals(), false).matches()) return false;
         if (input.getTarget() == null) return false;
-        return baseEntity(level.registryAccess()).contains(input.getTarget().getType().builtInRegistryHolder());
+        return baseEntity(level.registryAccess()).stream().anyMatch(h->h.get().equals(input.getTarget().getType()));
     }
 
     @Override

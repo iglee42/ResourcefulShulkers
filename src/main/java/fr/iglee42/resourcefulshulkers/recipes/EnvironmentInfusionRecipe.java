@@ -92,7 +92,7 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
         if (input.getBlockPos().getY() < (minY != -128 ? minY : level.getMinBuildHeight())) return false;
         if (input.getBlockPos().getY() > (maxY != -128 ? maxY : level.getMaxBuildHeight())) return false;
         if (input.getTarget() == null) return false;
-        return baseEntity(level.registryAccess()).contains(input.getTarget().getType().builtInRegistryHolder());
+        return baseEntity(level.registryAccess()).stream().anyMatch(h->h.get().equals(input.getTarget().getType()));
     }
 
     @Override
