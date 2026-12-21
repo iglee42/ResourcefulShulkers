@@ -1,0 +1,31 @@
+{
+  "type": "resourcefulshulkers:item_infusion",
+  "base_entity": "minecraft:shulker",
+  "result_entity": "minecraft:item",
+  "aura": 3000,
+  "result_nbt": {
+    "Item": {
+      "id": "resourcefulshulkers:duplication_upgrade",
+      "count": 1
+    }
+  },
+  "pedestal_ingredients": [
+    {
+      "item": "resourcefulshulkers:upgrade_base"
+    },{
+      "tag": "resourcefulshulkers:essences"
+    },{
+      "tag": "resourcefulshulkers:essences"
+    },{
+      "tag": "resourcefulshulkers:shulker_shells"
+    },{
+      "tag": "resourcefulshulkers:shulker_shells"
+    },{
+      "item": "minecraft:golden_apple"
+    },{
+      "item": "minecraft:golden_apple"
+    },{
+      "item": "minecraft:nether_star"
+    }
+  ]
+}

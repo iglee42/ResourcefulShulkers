@@ -36,6 +36,7 @@ public class RSItems {
     public static final  DeferredHolder<Item,UpgradeItem> DURABILITY_UPGRADE = ITEMS.register("durability_upgrade", ()-> new UpgradeItem(Upgrade.DURABILITY));
     public static final  DeferredHolder<Item,UpgradeItem> QUANTITY_UPGRADE = ITEMS.register("quantity_upgrade", ()-> new UpgradeItem(Upgrade.QUANTITY));
     public static final  DeferredHolder<Item,UpgradeItem> SHELL_UPGRADE = ITEMS.register("shell_upgrade", ()-> new UpgradeItem(Upgrade.SHELL));
+    public static final  DeferredHolder<Item,UpgradeItem> DUPLICATION_UPGRADE = ITEMS.register("duplication_upgrade", ()-> new UpgradeItem(Upgrade.DUPLICATION));
 
     public static final  DeferredHolder<Item, ShulkerHeadItem> SHULKER_HEAD = ITEMS.register("shulker_head", ShulkerHeadItem::new);
 

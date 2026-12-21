@@ -10,6 +10,7 @@ import fr.iglee42.resourcefulshulkers.config.RSServerConfig;
 import fr.iglee42.resourcefulshulkers.menu.EndCityMenu;
 import fr.iglee42.resourcefulshulkers.menu.TrainerMenu;
 import fr.iglee42.resourcefulshulkers.registries.RSBlockEntities;
+import fr.iglee42.resourcefulshulkers.registries.RSItems;
 import fr.iglee42.resourcefulshulkers.shulkers.ShulkerDefinition;
 import fr.iglee42.resourcefulshulkers.utils.Upgrade;
 import fr.iglee42.resourcefulshulkers.utils.acceleration.AccelerationUtils;
@@ -22,6 +23,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.SimpleContainer;
@@ -57,7 +59,7 @@ public class TrainerBlockEntity extends StructuredBlockEntity {
             setChanged();
         }
     };
-    private final UpgradeHandler upgrades = new UpgradeHandler(2,Set.of(Upgrade.SPEED, Upgrade.QUANTITY)) {
+    private final UpgradeHandler upgrades = new UpgradeHandler(3,Set.of(Upgrade.SPEED, Upgrade.QUANTITY, Upgrade.DUPLICATION)) {
         @Override
         protected void onContentsChanged(int slot) {
             super.onContentsChanged(slot);
@@ -68,6 +70,7 @@ public class TrainerBlockEntity extends StructuredBlockEntity {
     private final Map<Integer, Integer> progressPerSlot = new HashMap<>();
 
     private boolean accelerated;
+    private int duplicationProgress = 0;
 
     public TrainerBlockEntity(BlockPos pos, BlockState state) {
         super(RSBlockEntities.TRAINER.get(), pos, state);
@@ -98,6 +101,7 @@ public class TrainerBlockEntity extends StructuredBlockEntity {
             progress += 1 + upgrades.getUpgradeCount(Upgrade.SPEED);
 
             if (progress >= RSServerConfig.TRAINER_MAX_PROGRESS.get()) {
+                tryDuplication();
                 if (addItems(slot))
                     progress = 0;
             }
@@ -108,6 +112,21 @@ public class TrainerBlockEntity extends StructuredBlockEntity {
 
     @Override
     protected void second(Level level, BlockPos blockPos, BlockState blockState, SecondBlockEntity secondBlockEntity) {}
+
+    public void tryDuplication(){
+        int upgradeCount = upgrades.getUpgradeCount(Upgrade.DUPLICATION);
+        if(upgradeCount <= 0) return;
+        float random = level.random.nextFloat();
+        float chance = (float) (upgradeCount * RSServerConfig.DUPLICATION_CHANCE.getAsDouble());
+        if (random > chance) return;
+        duplicationProgress++;
+        if (duplicationProgress >= RSServerConfig.TRAINER_DUPLICATION_MAX_PROGRESS.get()){
+            ItemStack shulkerStack = RSItems.SHULKER.get().getDefaultInstance();
+            if (!hasSpaceFor(shulkerStack)) return;
+            duplicationProgress = 0;
+            outputInventory.insertItem(getFirstSlotFor(shulkerStack), shulkerStack, false);
+        }
+    }
 
     public void preRemoveSideEffects() {
         IItemHandler[] handlers = new IItemHandler[]{outputInventory, shulkers, upgrades};
@@ -171,6 +190,8 @@ public class TrainerBlockEntity extends StructuredBlockEntity {
                 progressPerSlot.put(slot, progress);
             }
         }
+        if (tag.contains("duplication_progress", CompoundTag.TAG_INT))
+            this.duplicationProgress = tag.getInt("duplication_progress");
         setChanged();
     }
 
@@ -198,6 +219,7 @@ public class TrainerBlockEntity extends StructuredBlockEntity {
             }
             tag.put("progress", progressList);
         }
+        tag.putInt("duplication_progress", this.duplicationProgress);
     }
 
     @Override
@@ -233,6 +255,10 @@ public class TrainerBlockEntity extends StructuredBlockEntity {
 
     public Map<Integer, Integer> getProgressPerSlot() {
         return progressPerSlot;
+    }
+
+    public int getDuplicationProgress() {
+        return duplicationProgress;
     }
 
     public boolean isAccelerated() {

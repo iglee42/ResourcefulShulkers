@@ -12,6 +12,7 @@ public enum Upgrade {
     DURABILITY(4, ()-> (int) (RSServerConfig.DURABILITY_REDUCTION.get() * 100)),
     QUANTITY(4),
     SHELL(4),
+    DUPLICATION(4, ()-> (int) (RSServerConfig.DUPLICATION_CHANCE.get() * 100)),
 
     ;
     private final int maxAmount;
