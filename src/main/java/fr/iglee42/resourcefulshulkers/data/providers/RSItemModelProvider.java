@@ -20,5 +20,6 @@ public class RSItemModelProvider extends ItemModelProvider {
         basicItem(RSItems.QUANTITY_UPGRADE.get());
         basicItem(RSItems.SPEED_UPGRADE.get());
         basicItem(RSItems.SHELL_UPGRADE.get());
+        basicItem(RSItems.DUPLICATION_UPGRADE.get());
     }
 }

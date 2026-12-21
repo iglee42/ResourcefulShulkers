@@ -36,6 +36,7 @@ public class RSItems {
     public static final  RegistryObject<UpgradeItem> DURABILITY_UPGRADE = ITEMS.register("durability_upgrade", ()-> new UpgradeItem(Upgrade.DURABILITY));
     public static final  RegistryObject<UpgradeItem> QUANTITY_UPGRADE = ITEMS.register("quantity_upgrade", ()-> new UpgradeItem(Upgrade.QUANTITY));
     public static final  RegistryObject<UpgradeItem> SHELL_UPGRADE = ITEMS.register("shell_upgrade", ()-> new UpgradeItem(Upgrade.SHELL));
+    public static final  RegistryObject<UpgradeItem> DUPLICATION_UPGRADE = ITEMS.register("duplication_upgrade", ()-> new UpgradeItem(Upgrade.DUPLICATION));
 
     public static final  RegistryObject<ShulkerHeadItem> SHULKER_HEAD = ITEMS.register("shulker_head", ShulkerHeadItem::new);
 

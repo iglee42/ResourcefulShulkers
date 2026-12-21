@@ -64,7 +64,7 @@ public class GeneratingBoxBlockEntity extends SecondBlockEntity implements MenuP
             setChanged();
         }
     };
-    private final UpgradeHandler upgrades = new UpgradeHandler(4) {
+    private final UpgradeHandler upgrades = new UpgradeHandler(4, Set.of(Upgrade.SPEED, Upgrade.DURABILITY, Upgrade.QUANTITY, Upgrade.SHELL)) {
         @Override
         protected void onContentsChanged(int slot) {
             super.onContentsChanged(slot);

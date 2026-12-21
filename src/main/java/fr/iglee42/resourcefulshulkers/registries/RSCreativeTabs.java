@@ -45,6 +45,7 @@ public class RSCreativeTabs {
             event.accept(RSItems.DURABILITY_UPGRADE.get());
             event.accept(RSItems.QUANTITY_UPGRADE.get());
             event.accept(RSItems.SHELL_UPGRADE.get());
+            event.accept(RSItems.DUPLICATION_UPGRADE.get());
 
             event.accept(RSBlocks.SHULKER_ABSORBER.get());
             event.accept(RSBlocks.SHULKER_INFUSER.get());

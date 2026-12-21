@@ -4,6 +4,8 @@ import fr.iglee42.resourcefulshulkers.api.shulkers.IShulkerDefinition;
 import fr.iglee42.resourcefulshulkers.config.RSServerConfig;
 import fr.iglee42.resourcefulshulkers.item.shulker.ResourceShulkerItem;
 import fr.iglee42.resourcefulshulkers.menu.TrainerMenu;
+import fr.iglee42.resourcefulshulkers.registries.RSItems;
+import fr.iglee42.resourcefulshulkers.utils.Upgrade;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -47,8 +49,15 @@ public class TrainerScreen extends AbstractContainerScreen<TrainerMenu> {
             graphics.blit(DISABLED_SLOT, x + 8 + slot *18,y+86,16,160,0, 16,16,16,16);
         }
 
-        for (int slot = 2; slot < 4; slot ++){
-            graphics.blit(DISABLED_SLOT, x + 8 + slot *18,y+108,16,160,0, 16,16,16,16);
+        graphics.blit(DISABLED_SLOT, x + 62,y+108,16,160,0, 16,16,16,16);
+
+        if (menu.getBlockEntity().getUpgrades().hasUpgrade(Upgrade.DUPLICATION)) {
+            graphics.renderItem(RSItems.SHULKER.get().getDefaultInstance(), x + 80, y + 108);
+            graphics.blit(TEXTURE, x + 98, y + 122, 0, 220, 72, 1);
+            int duplicationProgress = menu.getBlockEntity().getDuplicationProgress();
+            float dProgress = (float) duplicationProgress / RSServerConfig.TRAINER_DUPLICATION_MAX_PROGRESS.get();
+            graphics.blit(TEXTURE, x + 98, y + 122, 0, 221, (int) (dProgress * 72), 1);
+            graphics.drawString(font, duplicationProgress + "/" + RSServerConfig.TRAINER_DUPLICATION_MAX_PROGRESS.get(), x + 98, y + 112, 4210752, false);
         }
 
         int shulkersY = y + 6;
@@ -58,13 +67,6 @@ public class TrainerScreen extends AbstractContainerScreen<TrainerMenu> {
             if (stack.isEmpty()) continue;
             if (!(stack.getItem() instanceof ResourceShulkerItem it)) continue;
             IShulkerDefinition definition = it.definition();
-            /*int durability = menu.getBlockEntity().getShulkers().getDurabilityOfSlot(shulker);
-            float durabilityProgress = Math.max(0,durability / (float) RSServerConfig.getMaxDurability());
-            Component durabilityText = durability > 0 ?
-                            Component.literal(durability + "/"+RSServerConfig.getMaxDurability()).withStyle(style->style.withColor(Mth.hsvToRgb(durabilityProgress / 3.0F, 0.9F, 0.9F)))
-                    : Component.translatable("gui.resourcefulshulkers.reload").withStyle(ChatFormatting.RED);*/
-
-            //Component generatingText = getGeneratingText(menu.getBlockEntity().generatedItemForSlot(shulker));
 
             graphics.renderItem(stack, shulkersX, shulkersY + 2);
             graphics.blit(TEXTURE, shulkersX, shulkersY + 23,0, 220, 72, 1);
@@ -76,8 +78,6 @@ public class TrainerScreen extends AbstractContainerScreen<TrainerMenu> {
             graphics.pose().scale(0.75f,0.75f,1);
 
             graphics.drawString(font, Component.literal(definition.name()),  0, 0, 4210752, false);
-            //graphics.drawString(font, durabilityText,  0, 10, 4210752);
-            //graphics.drawString(font, generatingText,  0, 20, ChatFormatting.WHITE.getColor());
 
             graphics.pose().popPose();
 
