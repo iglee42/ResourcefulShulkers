@@ -97,7 +97,7 @@ public enum DefaultShulkerType {
     MAGMA_CUBE(Items.MAGMA_CREAM,"591600","nether",ChatFormatting.GOLD),
     MANYULLYN("#forge:ingots/manyullyn","7D4EB7","nether",ChatFormatting.LIGHT_PURPLE),
     MODIUM(ModItem.MODIUM_INGOT.getId().toString(),"2D3CE5","nether",ChatFormatting.BLUE),
-    NETHERITE(Items.NETHERITE_INGOT,"3B393B","nether",ChatFormatting.DARK_GRAY),
+    NETHERITE(Items.NETHERITE_SCRAP,"3B393B","nether",ChatFormatting.DARK_GRAY),
     NETHERRACK(Items.NETHERRACK,"723232","nether",ChatFormatting.RED),
     OBSIDIAN(OBSIDIAN_DROPS,"100C1C","nether",ChatFormatting.DARK_GRAY),
     QUARTZ(Items.QUARTZ,"DDD4C6","nether",ChatFormatting.WHITE),
