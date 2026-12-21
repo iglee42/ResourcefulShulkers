@@ -44,6 +44,7 @@
   "key.resourcefulshulkers.toggle_aura_bar": "Toggle Aura Bar",
   "message.resoucefulshulkers.obstructed_block": "Position obstructed by block ! Clear a 3x3x3 area.",
   "message.resoucefulshulkers.obstructed_entity": "Position obstructed by entity ! Clear a 3x3x3 area.",
+  "message.resourcefulshulkers.shulker_pickup_too_high_health": "This shulker is too healthy to be picked up ! You need to damage it first.",
   "tooltip.resourcefulshulkers.duplication_upgrade": "Allows your _trainer_ to _create_ a new shulker. _%s%%_ chance per upgrade",
   "tooltip.resourcefulshulkers.durability_upgrade": "Reduces the chance of _durability loss_ by _%s%%_",
   "tooltip.resourcefulshulkers.end_city": "A powerful block that can hold _%s shulkers_ and _generate_ items",
