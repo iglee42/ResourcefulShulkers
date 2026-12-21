@@ -78,6 +78,7 @@ public class RSLangProvider extends LanguageProvider {
 
         add("message.resoucefulshulkers.obstructed_block", "Position obstructed by block ! Clear a 3x3x3 area.");
         add("message.resoucefulshulkers.obstructed_entity", "Position obstructed by entity ! Clear a 3x3x3 area.");
+        add("message.resourcefulshulkers.shulker_pickup_too_high_health", "This shulker is too healthy to be picked up ! You need to damage it first.");
 
         add(RSTags.Items.BEE_DROPS, "Bee Shulker Drops");
         add(RSTags.Items.CHICKEN_DROPS, "Chicken Shulker Drops");

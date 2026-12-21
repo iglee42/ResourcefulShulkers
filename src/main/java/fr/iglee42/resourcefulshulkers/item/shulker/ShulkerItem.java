@@ -48,6 +48,7 @@ public abstract class ShulkerItem extends Item {
         if (shulker != null) {
             shulker.getEntityData().set(Shulker.DATA_ATTACH_FACE_ID, face);
             shulker.setPos(pos.getX(), pos.getY(), pos.getZ());
+            shulker.getPersistentData().putBoolean("player_placed", true);
             level.addFreshEntity(shulker);
             if (!player.getAbilities().instabuild) {
                 handStack.shrink(1);
@@ -75,6 +76,13 @@ public abstract class ShulkerItem extends Item {
         if (event.getTarget().getType() != EntityType.SHULKER) return;
         if (!event.getEntity().isCrouching()) return;
         if (event.getTarget().getPersistentData().getBoolean("rs_locked")) return;
+        boolean isPlayerPlaced = event.getTarget().getPersistentData().getBoolean("player_placed");
+        Shulker entity = (Shulker) event.getTarget();
+        float healthPerc = entity.getHealth() / entity.getMaxHealth();
+        if (!isPlayerPlaced && healthPerc > 0.25f) {
+            event.getEntity().displayClientMessage(Component.translatable("message.resourcefulshulkers.shulker_pickup_too_high_health").withStyle(ChatFormatting.RED), true);
+            return;
+        }
         event.getEntity().addItem(new ItemStack(RSItems.SHULKER.get()));
         event.getTarget().remove(Entity.RemovalReason.KILLED);
     }

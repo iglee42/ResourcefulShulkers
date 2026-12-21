@@ -44,6 +44,7 @@
   "key.resourcefulshulkers.toggle_aura_bar": "Toggle Aura Bar",
   "message.resoucefulshulkers.obstructed_block": "Position obstructed by block ! Clear a 3x3x3 area.",
   "message.resoucefulshulkers.obstructed_entity": "Position obstructed by entity ! Clear a 3x3x3 area.",
+  "message.resourcefulshulkers.shulker_pickup_too_high_health": "This shulker is too healthy to be picked up ! You need to damage it first.",
   "tag.item.resourcefulshulkers.drops.bee": "Bee Shulker Drops",
   "tag.item.resourcefulshulkers.drops.chicken": "Chicken Shulker Drops",
   "tag.item.resourcefulshulkers.drops.cow": "Cow Shulker Drops",
