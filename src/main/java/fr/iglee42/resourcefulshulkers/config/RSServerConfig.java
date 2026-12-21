@@ -1,7 +1,5 @@
 package fr.iglee42.resourcefulshulkers.config;
 
-import fr.iglee42.resourcefulshulkers.aura.AuraOverlay;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.ModConfigSpec.*;
 
@@ -17,6 +15,7 @@ public class RSServerConfig {
     public static final IntValue ABSORBER_AURA;
 
     public static final IntValue TARGET_RADIUS;
+    public static final IntValue BASE_SHOOT_DELAY;
 
     public static final IntValue INFUSER_DURATION;
 
@@ -51,6 +50,7 @@ public class RSServerConfig {
 
         BUILDER.push("shulkers");
         TARGET_RADIUS = BUILDER.comment("The radius (in blocks) within which shulkers will search Purpur Target").defineInRange("target_radius", 8, 1, 64);
+        BASE_SHOOT_DELAY = BUILDER.comment("The base shoot delay (in ticks) of a shulker").defineInRange("base_shoot_delay", 60, 1, Integer.MAX_VALUE);
         BUILDER.pop();
 
         BUILDER.push("shulker_infuser");
