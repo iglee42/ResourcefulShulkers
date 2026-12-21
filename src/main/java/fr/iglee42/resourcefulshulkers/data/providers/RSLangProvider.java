@@ -48,6 +48,8 @@ public class RSLangProvider extends LanguageProvider {
         add("gui.resourcefulshulkers.durability", "Durability: %s/%s");
         add("gui.resourcefulshulkers.reload", "Reload Needed");
         add("gui.resourcefulshulkers.choose_item", "Choose the generated item");
+        add("gui.resourcefulshulkers.right_click_choose_item", "Right click to choose the generated item");
+
 
         add("tooltip.resourcefulshulkers.press_shift", "Press _Shift_ for more information");
         add("tooltip.resourcefulshulkers.type", "Type: %s");

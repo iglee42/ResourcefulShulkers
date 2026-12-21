@@ -18,7 +18,11 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static fr.iglee42.resourcefulshulkers.menu.EndCityMenu.SHULKER_SLOTS;
 
@@ -133,5 +137,16 @@ public class EndCityScreen extends AbstractContainerScreen<EndCityMenu> {
             }
         }
         super.slotClicked(slot, l, click, clickType);
+    }
+
+    @Override
+    protected @NotNull List<Component> getTooltipFromContainerItem(ItemStack stack) {
+        List<Component> tooltip = new ArrayList<>(super.getTooltipFromContainerItem(stack));
+        if (!(stack.getItem() instanceof GeneratingBoxItem box)) return tooltip;
+        IShulkerDefinition definition = box.definition();
+        if (!definition.hasItem()) return tooltip;
+        if (definition.item().getIngredient().getItems().length < 2) return tooltip;
+        tooltip.add(Component.translatable("gui.resourcefulshulkers.right_click_choose_item").withStyle(ChatFormatting.GREEN));
+        return tooltip;
     }
 }

@@ -9,6 +9,7 @@ Version 1.21.1-1.0.2
 - Essence recipes will now have a chance to not consume the shulker when crafting
 - Aura is not needed anymore to disable AI of shulkers on the infuser
 - Absorber time has been reduced (32s → 16s)
+- Add a tooltip to explain how to change the generated item of a box in the end city
 ------------------------------------------------------
 Version 1.21.1-1.0.1
 ------------------------------------------------------
