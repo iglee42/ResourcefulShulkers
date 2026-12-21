@@ -19,7 +19,6 @@ public class RSServerConfig {
     public static final IntValue TARGET_RADIUS;
 
     public static final IntValue INFUSER_DURATION;
-    public static final IntValue INFUSER_NO_AI_AURA;
 
     public static final IntValue BOX_MAX_DURABILITY;
     public static final IntValue BOX_MAX_PROGRESS;
@@ -55,8 +54,7 @@ public class RSServerConfig {
         BUILDER.pop();
 
         BUILDER.push("shulker_infuser");
-        INFUSER_DURATION = BUILDER.comment("The duration of an infusion recipes").defineInRange("default_duration", 200, 1, Integer.MAX_VALUE);
-        INFUSER_NO_AI_AURA = BUILDER.comment("The amount of aura consumed by a shulker infuser to keep an entity without AI and silent (Set to -1 to disable this behaviour)").defineInRange("no_ai_aura", 100, -1, Integer.MAX_VALUE);
+        INFUSER_DURATION = BUILDER.comment("The duration of an infusion recipe").defineInRange("default_duration", 200, 1, Integer.MAX_VALUE);
         BUILDER.pop();
 
         BUILDER.push("generating_boxes").comment("Theses configs applies to generating and also to end cities");

@@ -1,6 +1,7 @@
 package fr.iglee42.resourcefulshulkers.blocks;
 
 import fr.iglee42.resourcefulshulkers.blocks.entites.ShulkerAbsorberBlockEntity;
+import fr.iglee42.resourcefulshulkers.blocks.entites.ShulkerPedestalBlockEntity;
 import fr.iglee42.resourcefulshulkers.config.RSServerConfig;
 import fr.iglee42.resourcefulshulkers.item.RSTooltipHandler;
 import fr.iglee42.resourcefulshulkers.registries.RSBlockEntities;
@@ -79,6 +80,12 @@ public class ShulkerAbsorberBlock extends Block implements EntityBlock {
                 .args(1, RSServerConfig.ABSORBER_AURA.get())
                 .apply();
         super.appendHoverText(stack, p_49817_, tooltips, p_49819_);
+    }
+
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (level.getBlockEntity(pos) instanceof ShulkerAbsorberBlockEntity be)be.preDestroySideEffects();
+        super.onRemove(state, level, pos, newState, moved);
     }
 
 }

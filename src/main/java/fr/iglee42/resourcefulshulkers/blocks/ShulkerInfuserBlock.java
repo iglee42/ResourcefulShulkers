@@ -3,6 +3,7 @@ package fr.iglee42.resourcefulshulkers.blocks;
 import fr.iglee42.igleelib.api.utils.ITickableRecipe;
 import fr.iglee42.igleelib.api.utils.ModsUtils;
 import fr.iglee42.resourcefulshulkers.blocks.entites.ShulkerInfuserBlockEntity;
+import fr.iglee42.resourcefulshulkers.blocks.entites.ShulkerPedestalBlockEntity;
 import fr.iglee42.resourcefulshulkers.item.RSTooltipHandler;
 import fr.iglee42.resourcefulshulkers.recipes.ItemInfusionRecipe;
 import fr.iglee42.resourcefulshulkers.registries.RSBlockEntities;
@@ -128,6 +129,12 @@ public class ShulkerInfuserBlock extends Block implements EntityBlock {
     public void appendHoverText(ItemStack stack, @Nullable BlockGetter p_49817_, List<Component> tooltips, TooltipFlag p_49819_) {
         RSTooltipHandler.addTooltip(stack, tooltips, Screen.hasShiftDown());
         super.appendHoverText(stack, p_49817_, tooltips, p_49819_);
+    }
+
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (level.getBlockEntity(pos) instanceof ShulkerInfuserBlockEntity be)be.preDestroySideEffects();
+        super.onRemove(state, level, pos, newState, moved);
     }
 }
 
