@@ -120,4 +120,13 @@ public class ShulkerAbsorberBlockEntity extends SecondBlockEntity {
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
+
+    public void preDestroySideEffects() {
+        if (level == null || level.isClientSide) return;
+        if (getCurrentTarget() == null) return;
+        if (getCurrentTarget().getPersistentData().getBoolean("rs_locked"))
+            getCurrentTarget().getPersistentData().remove("rs_locked");
+        if (getCurrentTarget() instanceof Shulker shulker)
+            shulker.setNoAi(false);
+    }
 }

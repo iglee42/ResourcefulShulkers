@@ -12,6 +12,8 @@ import fr.iglee42.resourcefulshulkers.utils.CommonUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Containers;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -53,6 +55,8 @@ public class ShulkerInfuserBlockEntity extends SecondBlockEntity {
         }
 
         getCurrentTarget().getPersistentData().putBoolean("rs_locked", true);
+        if (getCurrentTarget() instanceof Mob mob)
+            mob.setNoAi(true);
 
         recipe.tick(level, pos, state, progress, this);
         progress++;
@@ -67,43 +71,18 @@ public class ShulkerInfuserBlockEntity extends SecondBlockEntity {
     }
 
     private void releaseEntity(){
-        if (getCurrentTarget() != null && getCurrentTarget().getPersistentData().getBoolean("rs_locked"))
+        if (getCurrentTarget() == null) return;
+        if (getCurrentTarget().getPersistentData().getBoolean("rs_locked"))
             getCurrentTarget().getPersistentData().remove("rs_locked");
+        if (getCurrentTarget() instanceof Mob mob)
+            mob.setNoAi(false);
     }
 
     @Override
     protected void second(Level level, BlockPos pos, BlockState state, SecondBlockEntity secondBlockEntity) {
         if (level.isClientSide) return;
-
-        Entity target = getCurrentTarget();
-        ShulkerAuraManager manager = ShulkerAuraManager.get(level);
-
-
-        int noAiAura = RSServerConfig.INFUSER_NO_AI_AURA.getAsInt();
-        if (noAiAura > -1) {
-            if (manager.extractAura(pos, noAiAura, true) >= noAiAura) {
-                Vec3 particlePos = Vec3.atBottomCenterOf(pos);
-                spawnParticle(ParticleTypes.END_ROD, (ServerLevel) level, particlePos.add(0.5, 1.05, 0), particlePos.add(0, 1.1, 0), 0);
-                spawnParticle(ParticleTypes.END_ROD, (ServerLevel) level, particlePos.add(-0.5, 1.05, 0), particlePos.add(0, 1.1, 0), 0);
-                spawnParticle(ParticleTypes.END_ROD, (ServerLevel) level, particlePos.add(0, 1.05, 0.5), particlePos.add(0, 1.1, 0), 0);
-                spawnParticle(ParticleTypes.END_ROD, (ServerLevel) level, particlePos.add(0, 1.05, -0.5), particlePos.add(0, 1.1, 0), 0);
-
-                if (target instanceof Mob m) {
-                    m.setSilent(true);
-                    m.setNoAi(true);
-                    manager.extractAura(pos, noAiAura, false);
-                }
-            } else if (target instanceof Mob m && m.isNoAi()) {
-                m.setSilent(false);
-                m.setNoAi(false);
-            }
-        }
-
         if (recipe == null) return;
         recipe.second(level, pos, state, progress, this);
-
-
-
     }
 
     public List<ShulkerInfuserInput.PedestalEntry> getPedestals(){
@@ -129,6 +108,11 @@ public class ShulkerInfuserBlockEntity extends SecondBlockEntity {
     public Optional<ITickableRecipe<ShulkerInfuserBlockEntity>> findRecipe(){
         if (level == null || level.isClientSide) return Optional.empty();
         return RSRecipes.findShulkerInfuserRecipe(level, this).map(RecipeHolder::value);
+    }
+
+    public void preDestroySideEffects() {
+        if (level == null || level.isClientSide) return;
+        releaseEntity();
     }
 
 }
