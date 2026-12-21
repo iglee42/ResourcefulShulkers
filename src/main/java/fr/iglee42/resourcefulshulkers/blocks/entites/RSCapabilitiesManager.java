@@ -23,6 +23,8 @@ public final class RSCapabilitiesManager {
                 (trainer, side) -> new AutomationInventory(null, trainer.getOutputInventory()));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, RSBlockEntities.STRUCTURE.get(),
                 (structure, side) -> structure.getItemCapability(side));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, RSBlockEntities.SHULKER_PEDESTAL.get(),
+                (pedestal, side) -> pedestal.inventory);
     }
 
     private record AutomationInventory(@Nullable IItemHandler input, IItemHandler output) implements IItemHandler {
