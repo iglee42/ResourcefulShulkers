@@ -45,7 +45,7 @@ public class RSServerConfig {
         BUILDER.pop();
 
         BUILDER.push("shulker_absorber");
-        ABSORBER_DURATION = BUILDER.comment("The duration (in seconds) that it takes a shulker absorber to work").defineInRange("absorber_duration", 32, 1, Integer.MAX_VALUE);
+        ABSORBER_DURATION = BUILDER.comment("The duration (in seconds) that it takes a shulker absorber to work").defineInRange("absorber_duration", 16, 1, Integer.MAX_VALUE);
         ABSORBER_AURA = BUILDER.comment("The amount of aura given by a shulker when placed on a absorber").defineInRange("absorber_aura", 4096, 1, Integer.MAX_VALUE);
         BUILDER.pop();
 
