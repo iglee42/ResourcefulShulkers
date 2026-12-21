@@ -1,5 +1,6 @@
 package fr.iglee42.resourcefulshulkers.client.screen.widgets;
 
+import fr.iglee42.resourcefulshulkers.RSIds;
 import fr.iglee42.resourcefulshulkers.blocks.entites.GeneratingBoxBlockEntity;
 import fr.iglee42.resourcefulshulkers.client.screen.ChooseItemScreen;
 import net.minecraft.client.Minecraft;
@@ -20,7 +21,7 @@ import java.util.function.Supplier;
 public class ChooseItemButton extends AbstractWidget {
 
     private static final ResourceLocation SLOT_TEXTURE =
-            ResourceLocation.withDefaultNamespace("textures/gui/sprites/container/slot.png");
+            RSIds.id("textures/gui//slot.png");
     private static final int SIZE = 16;
     private static final int PICKER_GAP = 8;
 
