@@ -44,9 +44,10 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
     private final Item particle;
     private final int minY, maxY;
     private final int auraConsumed;
+    private final float killChance;
 
 
-    public EnvironmentInfusionRecipe(HolderSet<EntityType<?>> baseEntity, HolderSet<Biome> allowedBiomes, Item particle, int auraConsumed, int minY, int maxY, CompoundTag resultNbt, EntityType<?> resultEntity) {
+    public EnvironmentInfusionRecipe(HolderSet<EntityType<?>> baseEntity, HolderSet<Biome> allowedBiomes, Item particle, int auraConsumed, int minY, int maxY, CompoundTag resultNbt, EntityType<?> resultEntity, float killChance) {
         this.baseEntity = baseEntity;
         this.resultEntity = resultEntity;
         this.allowedBiomes = allowedBiomes;
@@ -55,6 +56,7 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
         this.maxY = maxY;
         this.auraConsumed = auraConsumed;
         this.resultNbt = resultNbt;
+        this.killChance = killChance;
     }
 
     @Override
@@ -150,9 +152,10 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
         Entity target = be.getCurrentTarget();
         Entity newEntity = resultEntity.create(level);
         if (newEntity == null) return;
+        boolean kill = level.random.nextFloat() < killChance;
         newEntity.load(resultNbt);
-        newEntity.setPos(target.position());
-        target.remove(Entity.RemovalReason.KILLED);
+        newEntity.setPos(target.position().add(0, kill ? 0 : target.getBoundingBox().getYsize(), 0));
+        if (kill) target.remove(Entity.RemovalReason.KILLED);
         level.addFreshEntity(newEntity);
         level.getEntitiesOfClass(Player.class, Shapes.box(0, -2.5, 0, 5, 5, 5).move(pos.getX(), pos.getY(), pos.getZ()).bounds())
                 .forEach(RSAdvancements.ENVIRONMENT_INFUSION::awardTo);
@@ -198,6 +201,10 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
         return auraConsumed;
     }
 
+    public float killChance() {
+        return killChance;
+    }
+
     public static class Type implements RecipeType<EnvironmentInfusionRecipe> {
         public static final Type INSTANCE = new Type();
         public static final String ID = "environment_infusion";
@@ -216,6 +223,7 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
                 ByteBufCodecs.INT, EnvironmentInfusionRecipe::maxY,
                 ByteBufCodecs.COMPOUND_TAG, EnvironmentInfusionRecipe::resultNbt,
                 ByteBufCodecs.registry(Registries.ENTITY_TYPE), EnvironmentInfusionRecipe::resultEntity,
+                ByteBufCodecs.FLOAT, EnvironmentInfusionRecipe::killChance,
                 EnvironmentInfusionRecipe::new
         );
         private static final MapCodec<EnvironmentInfusionRecipe> CODEC = RecordCodecBuilder.mapCodec(
@@ -227,7 +235,8 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
                                 Codec.INT.fieldOf("min_y").orElse(-128).forGetter(e -> e.minY),
                                 Codec.INT.fieldOf("max_y").orElse(-128).forGetter(e -> e.maxY),
                                 CompoundTag.CODEC.fieldOf("result_nbt").orElse(new CompoundTag()).forGetter(e -> e.resultNbt),
-                                BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("result_entity").forGetter(e -> e.resultEntity)
+                                BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("result_entity").forGetter(e -> e.resultEntity),
+                            Codec.floatRange(0, 1).fieldOf("kill_chance").orElse(1f).forGetter(e -> e.killChance)
                         )
                         .apply(p_340782_, EnvironmentInfusionRecipe::new)
         );

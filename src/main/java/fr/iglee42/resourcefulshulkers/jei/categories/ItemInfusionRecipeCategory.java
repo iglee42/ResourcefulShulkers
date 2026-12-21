@@ -109,6 +109,10 @@ public class ItemInfusionRecipeCategory implements IRecipeCategory<RecipeHolder<
         });
 
         builder.addInputSlot(0,10)
+                .addRichTooltipCallback((slotView, tooltip) -> {
+                    if (recipe.killChance() < 1f)
+                        tooltip.add(Component.literal("Kill Chance : " + (int)(recipe.killChance() * 100) + "%").withStyle(ChatFormatting.YELLOW));
+                })
                 .setCustomRenderer(JEIPlugin.ENTITY_TYPE, new JEIEntityRenderer(48))
                 .addIngredients(JEIPlugin.ENTITY_TYPE, JEIEntityIngredient.fromHolderSet(recipe.baseEntity()));
 

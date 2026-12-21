@@ -60,13 +60,15 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
     private final CompoundTag resultNBT;
     private final List<Ingredient> pedestalsIngredients;
     private final int auraConsumed;
+    private final float killChance;
 
-    public ItemInfusionRecipe(HolderSet<EntityType<?>> baseEntity, List<Ingredient> pedestalsIngredients, int auraConsumed, CompoundTag resultNBT, EntityType<?> resultEntity) {
+    public ItemInfusionRecipe(HolderSet<EntityType<?>> baseEntity, List<Ingredient> pedestalsIngredients, int auraConsumed, CompoundTag resultNBT, EntityType<?> resultEntity, float killChance) {
         this.baseEntity = baseEntity;
         this.resultEntity = resultEntity;
         this.resultNBT = resultNBT;
         this.pedestalsIngredients = pedestalsIngredients.stream().filter(i -> !i.isEmpty()).toList();
         this.auraConsumed = auraConsumed;
+        this.killChance = killChance;
     }
 
     private static RecipeMatch matchIngredients(List<Ingredient> ingredients, List<PedestalEntry> pedestals, boolean consume) {
@@ -132,9 +134,10 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
 
         Entity newEntity = resultEntity.create(level);
         if (newEntity == null) return;
+        boolean kill = level.random.nextFloat() < killChance;
         newEntity.load(resultNBT);
-        newEntity.setPos(target.position());
-        target.remove(Entity.RemovalReason.KILLED);
+        newEntity.setPos(target.position().add(0, kill ? 0 : target.getBoundingBox().getYsize(), 0));
+        if (kill) target.remove(Entity.RemovalReason.KILLED);
         level.addFreshEntity(newEntity);
         level.getEntitiesOfClass(Player.class, Shapes.box(0, -2.5, 0, 5, 5, 5).move(pos.getX(), pos.getY(), pos.getZ()).bounds())
                 .forEach(RSAdvancements.ITEM_INFUSION::awardTo);
@@ -209,6 +212,10 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
         return auraConsumed;
     }
 
+    public float killChance() {
+        return killChance;
+    }
+
     private record RecipeMatch(boolean matches, List<PedestalEntry> consumedPedestals) {
         public static final RecipeMatch FAILED = new RecipeMatch(false, List.of());
     }
@@ -229,6 +236,7 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
                 ByteBufCodecs.INT, ItemInfusionRecipe::auraConsumed,
                 ByteBufCodecs.COMPOUND_TAG, ItemInfusionRecipe::resultNbt,
                 ByteBufCodecs.registry(Registries.ENTITY_TYPE), ItemInfusionRecipe::resultEntity,
+                ByteBufCodecs.FLOAT, ItemInfusionRecipe::killChance,
                 ItemInfusionRecipe::new
         );
         private static final MapCodec<ItemInfusionRecipe> CODEC = RecordCodecBuilder.mapCodec(
@@ -237,7 +245,8 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
                                 Ingredient.CODEC_NONEMPTY.listOf(1, 8).fieldOf("pedestal_ingredients").forGetter(e -> e.pedestalsIngredients),
                                 Codec.INT.fieldOf("aura").orElse(1500).forGetter(e -> e.auraConsumed),
                                 CompoundTag.CODEC.fieldOf("result_nbt").orElse(new CompoundTag()).forGetter(e -> e.resultNBT),
-                                BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("result_entity").forGetter(e -> e.resultEntity)
+                                BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("result_entity").forGetter(e -> e.resultEntity),
+                                Codec.floatRange(0, 1).fieldOf("kill_chance").orElse(1f).forGetter(e -> e.killChance)
                         ).apply(instance, ItemInfusionRecipe::new)
         );
 
