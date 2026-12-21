@@ -99,5 +99,8 @@ public class RSLangProvider extends LanguageProvider {
         add(RSTags.Items.ESSENCES, "Essences");
         add(RSTags.Items.SHULKERS, "Shulkers");
         add(RSTags.Items.SHULKER_SHELLS, "Shulker Shells");
+
+        add("key.resourcefulshulkers.category", "Resourceful Shulkers");
+        add("key.resourcefulshulkers.toggle_aura_bar", "Toggle Aura Bar");
     }
 }

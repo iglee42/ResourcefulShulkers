@@ -40,6 +40,8 @@
   "item.resourcefulshulkers.upgrade_base": "Upgrade Base",
   "itemGroup.resourcefulshulkers": "Resourceful Shulkers",
   "itemGroup.resourcefulshulkers.shulkers": "Resourceful Shulkers - Customs",
+  "key.resourcefulshulkers.category": "Resourceful Shulkers",
+  "key.resourcefulshulkers.toggle_aura_bar": "Toggle Aura Bar",
   "message.resoucefulshulkers.obstructed_block": "Position obstructed by block ! Clear a 3x3x3 area.",
   "message.resoucefulshulkers.obstructed_entity": "Position obstructed by entity ! Clear a 3x3x3 area.",
   "tag.item.resourcefulshulkers.drops.bee": "Bee Shulker Drops",
