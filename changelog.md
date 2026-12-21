@@ -10,6 +10,8 @@ Version 1.20.1-1.0.2
 - Aura is not needed anymore to disable AI of shulkers on the infuser
 - Absorber time has been reduced (32s → 16s)
 - Fix item choose button texture
+- Add a tooltip to explain how to change the generated item of a box in the end city
+
 ------------------------------------------------------
 Version 1.20.1-1.0.1
 ------------------------------------------------------

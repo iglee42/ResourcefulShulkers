@@ -30,6 +30,7 @@
   "gui.resourcefulshulkers.no_acceleration": "You cannot accelerate this block",
   "gui.resourcefulshulkers.reload": "Reload Needed",
   "gui.resourcefulshulkers.resource_not_found": "Resource Not Found !",
+  "gui.resourcefulshulkers.right_click_choose_item": "Right click to choose the generated item",
   "item.resourcefulshulkers.base_essence": "Base Essence",
   "item.resourcefulshulkers.duplication_upgrade": "Duplication Upgrade",
   "item.resourcefulshulkers.durability_upgrade": "Durability Upgrade",
