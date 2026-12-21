@@ -1,4 +1,15 @@
 ------------------------------------------------------
+Version 1.21.1-1.0.2
+------------------------------------------------------
+
+### Changes were made in the server configs, please delete the `serverconfig` folder in your world folder.
+
+- Shulker pedestal can be accessed with hopper/pipes
+- Added the duplication upgrade for the trainer allowing it to create new shulkers
+- Essence recipes will now have a chance to not consume the shulker when crafting
+- Aura is not needed anymore to disable AI of shulkers on the infuser
+- Absorber time has been reduced (32s → 16s)
+------------------------------------------------------
 Version 1.21.1-1.0.1
 ------------------------------------------------------
 
