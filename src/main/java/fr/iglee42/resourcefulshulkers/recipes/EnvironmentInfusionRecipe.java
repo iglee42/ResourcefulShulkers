@@ -54,10 +54,11 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
     private final Item particle;
     private final int minY, maxY;
     private final int auraConsumed;
+    private final float killChance;
 
     private final ResourceLocation id;
 
-    public EnvironmentInfusionRecipe(ResourceLocation id, List<String> baseEntityValues, List<String> allowedBiomesValues, Item particle, int auraConsumed, int minY, int maxY, CompoundTag resultNbt, EntityType<?> resultEntity) {
+    public EnvironmentInfusionRecipe(ResourceLocation id, List<String> baseEntityValues, List<String> allowedBiomesValues, Item particle, int auraConsumed, int minY, int maxY, CompoundTag resultNbt, EntityType<?> resultEntity, float killChance) {
         this.id = id;
         this.baseEntityValues = baseEntityValues;
         this.resultEntity = resultEntity;
@@ -67,9 +68,10 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
         this.maxY = maxY;
         this.auraConsumed = auraConsumed;
         this.resultNbt = resultNbt;
+        this.killChance = killChance;
     }
 
-    private EnvironmentInfusionRecipe(ResourceLocation id, HolderSet<EntityType<?>> baseEntity, List<String> allowedBiomesValues, Item particle, int auraConsumed, int minY, int maxY, CompoundTag resultNbt, EntityType<?> resultEntity) {
+    private EnvironmentInfusionRecipe(ResourceLocation id, HolderSet<EntityType<?>> baseEntity, List<String> allowedBiomesValues, Item particle, int auraConsumed, int minY, int maxY, CompoundTag resultNbt, EntityType<?> resultEntity, float killChance) {
         this.id = id;
         this.baseEntityValues = new ArrayList<>(baseEntity.stream().map(h->h.unwrapKey().get().location().toString()).toList());
         this.baseEntity = baseEntity;
@@ -80,6 +82,7 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
         this.maxY = maxY;
         this.auraConsumed = auraConsumed;
         this.resultNbt = resultNbt;
+        this.killChance = killChance;
     }
 
     @Override
@@ -179,9 +182,10 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
         Entity target = be.getCurrentTarget();
         Entity newEntity = resultEntity.create(level);
         if (newEntity == null) return;
+        boolean kill = level.random.nextFloat() < killChance;
         newEntity.load(resultNbt);
-        newEntity.setPos(target.position());
-        target.remove(Entity.RemovalReason.KILLED);
+        newEntity.setPos(target.position().add(0, kill ? 0 : target.getBoundingBox().getYsize(), 0));
+        if (kill) target.remove(Entity.RemovalReason.KILLED);
         level.addFreshEntity(newEntity);
         level.getEntitiesOfClass(Player.class, Shapes.box(0, -2.5, 0, 5, 5, 5).move(pos.getX(), pos.getY(), pos.getZ()).bounds()).forEach(RSAdvancements.ENVIRONMENT_INFUSION::awardTo);
 
@@ -232,6 +236,10 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
         return auraConsumed;
     }
 
+    public float killChance() {
+        return killChance;
+    }
+
     public static class Type implements RecipeType<EnvironmentInfusionRecipe> {
         public static final Type INSTANCE = new Type();
         public static final String ID = "environment_infusion";
@@ -252,10 +260,12 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
             int maxY = GsonHelper.getAsInt(json, "max_y", -128);
             JsonElement nbtElt = json.get("result_nbt");
             CompoundTag nbt = nbtElt != null ? CraftingHelper.getNBT(nbtElt) : new CompoundTag();
+            float killChance = GsonHelper.getAsFloat(json, "kill_chance", 1f);
+            if (killChance < 0 || killChance > 1) throw new JsonParseException("kill_chance must be between 0 and 1");
             EntityType<?> result = ForgeRegistries.ENTITY_TYPES.getValue(ResourceLocation.parse(json.get("result_entity").getAsString()));
             if (result == null)
                 throw new JsonParseException("Unknown entity type: " + json.get("result_entity").getAsString());
-            return new EnvironmentInfusionRecipe(id, base, biomes, particle, aura, minY, maxY, nbt, result);
+            return new EnvironmentInfusionRecipe(id, base, biomes, particle, aura, minY, maxY, nbt, result, killChance);
         }
 
         @Override
@@ -273,12 +283,13 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
             int minY = buf.readInt();
             int maxY = buf.readInt();
             CompoundTag tag = buf.readNbt();
+            float killChance = buf.readFloat();
             var result = buf.readById(BuiltInRegistries.ENTITY_TYPE);
 
             if (base.left().isPresent()) {
-                return new EnvironmentInfusionRecipe(id, base.left().get(), biomes, item, aura, minY, maxY, tag, result);
+                return new EnvironmentInfusionRecipe(id, base.left().get(), biomes, item, aura, minY, maxY, tag, result, killChance);
             } else {
-                return new EnvironmentInfusionRecipe(id, base.right().get(), biomes, item, aura, minY, maxY, tag, result);
+                return new EnvironmentInfusionRecipe(id, base.right().get(), biomes, item, aura, minY, maxY, tag, result, killChance);
             }
         }
 
@@ -297,6 +308,7 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
             buf.writeInt(recipe.minY());
             buf.writeInt(recipe.maxY());
             buf.writeNbt(recipe.resultNbt());
+            buf.writeFloat(recipe.killChance());
             buf.writeId(BuiltInRegistries.ENTITY_TYPE, recipe.resultEntity());
         }
     }

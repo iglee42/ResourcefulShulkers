@@ -64,19 +64,21 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
     private final CompoundTag resultNBT;
     private final List<Ingredient> pedestalsIngredients;
     private final int auraConsumed;
+    private final float killChance;
 
     private final ResourceLocation id;
 
-    public ItemInfusionRecipe(ResourceLocation id, List<String> baseEntityValues, List<Ingredient> pedestalsIngredients, int auraConsumed, CompoundTag resultNBT, EntityType<?> resultEntity) {
+    public ItemInfusionRecipe(ResourceLocation id, List<String> baseEntityValues, List<Ingredient> pedestalsIngredients, int auraConsumed, CompoundTag resultNBT, EntityType<?> resultEntity, float killChance) {
         this.id = id;
         this.baseEntityValues = baseEntityValues;
         this.resultEntity = resultEntity;
         this.resultNBT = resultNBT;
         this.pedestalsIngredients = pedestalsIngredients.stream().filter(i -> !i.isEmpty()).toList();
         this.auraConsumed = auraConsumed;
+        this.killChance = killChance;
     }
 
-    private ItemInfusionRecipe(ResourceLocation id, HolderSet<EntityType<?>> baseEntity, List<Ingredient> pedestalsIngredients, int auraConsumed, CompoundTag resultNBT, EntityType<?> resultEntity) {
+    private ItemInfusionRecipe(ResourceLocation id, HolderSet<EntityType<?>> baseEntity, List<Ingredient> pedestalsIngredients, int auraConsumed, CompoundTag resultNBT, EntityType<?> resultEntity, float killChance) {
         this.id = id;
         this.baseEntityValues = new ArrayList<>(baseEntity.stream().map(h->h.unwrapKey().get().location().toString()).toList());
         this.baseEntity = baseEntity;
@@ -84,6 +86,7 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
         this.resultNBT = resultNBT;
         this.pedestalsIngredients = pedestalsIngredients.stream().filter(i -> !i.isEmpty()).toList();
         this.auraConsumed = auraConsumed;
+        this.killChance = killChance;
     }
 
     private static RecipeMatch matchIngredients(List<Ingredient> ingredients, List<PedestalEntry> pedestals, boolean consume) {
@@ -149,9 +152,10 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
 
         Entity newEntity = resultEntity.create(level);
         if (newEntity == null) return;
+        boolean kill = level.random.nextFloat() < killChance;
         newEntity.load(resultNBT);
-        newEntity.setPos(target.position());
-        target.remove(Entity.RemovalReason.KILLED);
+        newEntity.setPos(target.position().add(0, kill ? 0 : target.getBoundingBox().getYsize(), 0));
+        if (kill) target.remove(Entity.RemovalReason.KILLED);
         level.addFreshEntity(newEntity);
         level.getEntitiesOfClass(Player.class, Shapes.box(0, -2.5, 0, 5, 5, 5).move(pos.getX(), pos.getY(), pos.getZ()).bounds())
                 .forEach(RSAdvancements.ITEM_INFUSION::awardTo);
@@ -234,6 +238,10 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
         return auraConsumed;
     }
 
+    public float killChance() {
+        return killChance;
+    }
+
     private record RecipeMatch(boolean matches, List<PedestalEntry> consumedPedestals) {
         public static final RecipeMatch FAILED = new RecipeMatch(false, List.of());
     }
@@ -256,8 +264,10 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
             JsonElement nbtElt = json.get("result_nbt");
             CompoundTag nbt = nbtElt != null ? CraftingHelper.getNBT(nbtElt) : new CompoundTag();
             EntityType<?> result = ForgeRegistries.ENTITY_TYPES.getValue(ResourceLocation.parse(json.get("result_entity").getAsString()));
+            float killChance = GsonHelper.getAsFloat(json, "kill_chance", 1f);
+            if (killChance < 0 || killChance > 1) throw new JsonParseException("kill_chance must be between 0 and 1");
             if (result == null) throw new JsonParseException("Unknown entity type: " + json.get("result_entity").getAsString());
-            return new ItemInfusionRecipe(id, base, ingredients, aura, nbt, result);
+            return new ItemInfusionRecipe(id, base, ingredients, aura, nbt, result, killChance);
         }
 
         private static NonNullList<Ingredient> itemsFromJson(JsonArray array) {
@@ -284,11 +294,12 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
             List<Ingredient> ingredients = buf.readList(Ingredient::fromNetwork);
             int aura = buf.readInt();
             CompoundTag nbt = buf.readNbt();
+            float killChance = buf.readFloat();
             var result = buf.readById(BuiltInRegistries.ENTITY_TYPE);
             if (base.left().isPresent()){
-                return new ItemInfusionRecipe(id, base.left().get(), ingredients, aura, nbt, result);
+                return new ItemInfusionRecipe(id, base.left().get(), ingredients, aura, nbt, result, killChance);
             } else {
-                return new ItemInfusionRecipe(id, base.right().get(), ingredients, aura, nbt, result);
+                return new ItemInfusionRecipe(id, base.right().get(), ingredients, aura, nbt, result, killChance);
             }
         }
 
@@ -304,6 +315,7 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
             buf.writeCollection(recipe.pedestalsIngredients(), (b, i) -> i.toNetwork(b));
             buf.writeInt(recipe.auraConsumed());
             buf.writeNbt(recipe.resultNbt());
+            buf.writeFloat(recipe.killChance());
             buf.writeId(BuiltInRegistries.ENTITY_TYPE, recipe.resultEntity());
         }
     }

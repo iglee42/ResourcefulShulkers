@@ -73,6 +73,7 @@ public class RecipesGenerator {
             recipe.addProperty("type","resourcefulshulkers:item_infusion");
             recipe.addProperty("base_entity",getTypeShulkerId(type.registration().entityType()));
             recipe.addProperty("result_entity","minecraft:item");
+            recipe.addProperty("kill_chance", 0.25f);
             JsonObject nbts = new JsonObject();
             JsonObject itemJson = new JsonObject();
             itemJson.addProperty("id",BuiltInRegistries.ITEM.getKey(type.registration().essenceItem().get()).toString());
