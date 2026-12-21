@@ -102,7 +102,6 @@ public enum DefaultShulkerType {
     OBSIDIAN(OBSIDIAN_DROPS,"100C1C","nether",ChatFormatting.DARK_GRAY),
     QUARTZ(Items.QUARTZ,"DDD4C6","nether",ChatFormatting.WHITE),
     REFINED_GLOWSTONE("#forge:ingots/refined_glowstone","EDBB18","nether",ChatFormatting.GOLD),
-    SIGNALUM("#forge:ingots/signalum","FB6114","nether",ChatFormatting.RED),
     WITHER(WITHER_DROPS,"282828","nether",ChatFormatting.DARK_GRAY),
 
     // End
