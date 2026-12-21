@@ -30,15 +30,16 @@ public final class RSCapabilitiesManager {
     public static void attachCapabilities(AttachCapabilitiesEvent<BlockEntity> event) {
         BlockEntity blockEntity = event.getObject();
         Supplier<IItemHandler> inventory;
-        if (blockEntity instanceof GeneratingBoxBlockEntity box) {
+        if (blockEntity instanceof GeneratingBoxBlockEntity box)
             inventory = () -> new AutomationInventory(box.getShell(), box.getOutputInventory(), false);
-        } else if (blockEntity instanceof EndCityBlockEntity city) {
+        else if (blockEntity instanceof EndCityBlockEntity city)
             inventory = () -> new AutomationInventory(city.getShells(), city.getOutputInventory(), false);
-        } else if (blockEntity instanceof TrainerBlockEntity trainer) {
+        else if (blockEntity instanceof TrainerBlockEntity trainer)
             inventory = () -> new AutomationInventory(null, trainer.getOutputInventory(), true);
-        } else {
+        else if (blockEntity instanceof ShulkerPedestalBlockEntity pedestal)
+            inventory = () -> pedestal.inventory;
+        else
             return;
-        }
 
         ItemProvider provider = new ItemProvider(inventory);
         event.addCapability(RSIds.id("automation_inventory"), provider);

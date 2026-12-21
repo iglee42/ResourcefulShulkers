@@ -17,7 +17,7 @@ import net.minecraftforge.items.ItemStackHandler;
 
 public class ShulkerPedestalBlockEntity extends BlockEntity {
 
-    private ItemStackHandler inventory = new ItemStackHandler(1) {
+    ItemStackHandler inventory = new ItemStackHandler(1) {
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
