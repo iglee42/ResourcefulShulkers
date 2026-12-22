@@ -31,11 +31,11 @@ public final class RSCapabilitiesManager {
         BlockEntity blockEntity = event.getObject();
         Supplier<IItemHandler> inventory;
         if (blockEntity instanceof GeneratingBoxBlockEntity box)
-            inventory = () -> new AutomationInventory(box.getShell(), box.getOutputInventory(), false);
+            inventory = () -> new AutomationInventory(box.getShell(), box.getOutputInventory());
         else if (blockEntity instanceof EndCityBlockEntity city)
-            inventory = () -> new AutomationInventory(city.getShells(), city.getOutputInventory(), false);
+            inventory = () -> new AutomationInventory(city.getShells(), city.getOutputInventory());
         else if (blockEntity instanceof TrainerBlockEntity trainer)
-            inventory = () -> new AutomationInventory(null, trainer.getOutputInventory(), true);
+            inventory = () -> new AutomationInventory(null, trainer.getOutputInventory());
         else if (blockEntity instanceof ShulkerPedestalBlockEntity pedestal)
             inventory = () -> pedestal.inventory;
         else
@@ -66,7 +66,7 @@ public final class RSCapabilitiesManager {
         }
     }
 
-    private record AutomationInventory(@Nullable IItemHandler input, IItemHandler output, boolean shellsOnly) implements IItemHandler {
+    private record AutomationInventory(@Nullable IItemHandler input, IItemHandler output) implements IItemHandler {
         private int inputSlots() {
             return input == null ? 0 : input.getSlots();
         }
@@ -86,9 +86,7 @@ public final class RSCapabilitiesManager {
 
         @Override
         public @NotNull ItemStack getStackInSlot(int slot) {
-            ItemStack stack = handler(slot).getStackInSlot(handlerSlot(slot));
-            return shellsOnly && !(stack.getItem() instanceof ShellItem) && !stack.is(RSTags.Items.SHULKER_SHELLS)
-                    ? ItemStack.EMPTY : stack;
+            return handler(slot).getStackInSlot(handlerSlot(slot));
         }
 
         @Override
@@ -98,8 +96,7 @@ public final class RSCapabilitiesManager {
 
         @Override
         public @NotNull ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return slot < inputSlots() || (shellsOnly && getStackInSlot(slot).isEmpty())
-                    ? ItemStack.EMPTY : output.extractItem(handlerSlot(slot), amount, simulate);
+            return slot < inputSlots() ? ItemStack.EMPTY : output.extractItem(handlerSlot(slot), amount, simulate);
         }
 
         @Override
