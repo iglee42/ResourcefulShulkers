@@ -11,6 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import org.jetbrains.annotations.Nullable;
 
 import static fr.iglee42.resourcefulshulkers.RSIds.MODID;
 import static fr.iglee42.resourcefulshulkers.registries.RSTags.Items.*;
@@ -97,12 +98,12 @@ public enum DefaultShulkerType {
     MAGMA_CUBE(Items.MAGMA_CREAM,"591600","nether",ChatFormatting.GOLD),
     MANYULLYN("#c:ingots/manyullyn","7D4EB7","nether",ChatFormatting.LIGHT_PURPLE),
     MODIUM(ModItem.MODIUM_INGOT,"2D3CE5","nether",ChatFormatting.BLUE),
-    NETHERITE(Items.NETHERITE_SCRAP,"3B393B","nether",ChatFormatting.DARK_GRAY),
+    NETHERITE(Items.NETHERITE_SCRAP,"3B393B","nether",ChatFormatting.DARK_GRAY, "minecraft:netherite_ingot"),
     NETHERRACK(Items.NETHERRACK,"723232","nether",ChatFormatting.RED),
     OBSIDIAN(OBSIDIAN_DROPS,"100C1C","nether",ChatFormatting.DARK_GRAY),
     QUARTZ(Items.QUARTZ,"DDD4C6","nether",ChatFormatting.WHITE),
     REFINED_GLOWSTONE("#c:ingots/refined_glowstone","EDBB18","nether",ChatFormatting.GOLD),
-    WITHER(WITHER_DROPS,"282828","nether",ChatFormatting.DARK_GRAY),
+    WITHER(WITHER_DROPS,"282828","nether",ChatFormatting.DARK_GRAY, "minecraft:nether_star"),
 
     // End
     DIAMOND(Items.DIAMOND,"4BEDE6","end",ChatFormatting.AQUA),
@@ -119,22 +120,36 @@ public enum DefaultShulkerType {
     ;
 
     private final String item, color,type;
+    private final @Nullable String craftingItem;
     private final ChatFormatting nameColor;
 
-    DefaultShulkerType(String item, String color, String type, ChatFormatting nameColor) {
+    DefaultShulkerType(String item, String color, String type, @Nullable String craftingItem, ChatFormatting nameColor) {
         this.item = item;
         this.color = color;
         this.type = type;
+        this.craftingItem = craftingItem;
         this.nameColor = nameColor;
     }
     DefaultShulkerType(Holder<Item> item, String color, String type, ChatFormatting nameColor) {
         this(item.getRegisteredName(), color, type, nameColor);
     }
+
+    DefaultShulkerType(String item, String color, String type, ChatFormatting nameColor) {
+        this(item, color, type, null, nameColor);
+    }
+
     DefaultShulkerType(TagKey<Item> item, String color, String type, ChatFormatting nameColor) {
-        this("#"+ item.location(), color, type, nameColor);
+        this("#"+ item.location(), color, type, null, nameColor);
     }
     DefaultShulkerType(Item item, String color, String type, ChatFormatting nameColor) {
-        this(BuiltInRegistries.ITEM.getKey(item).toString(), color, type, nameColor);
+        this(BuiltInRegistries.ITEM.getKey(item).toString(), color, type, null, nameColor);
+    }
+
+    DefaultShulkerType(TagKey<Item> item, String color, String type, ChatFormatting nameColor, String craftingItem) {
+        this("#"+ item.location(), color, type, craftingItem, nameColor);
+    }
+    DefaultShulkerType(Item item, String color, String type, ChatFormatting nameColor, String craftingItem) {
+        this(BuiltInRegistries.ITEM.getKey(item).toString(), color, type, craftingItem, nameColor);
     }
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -146,6 +161,8 @@ public enum DefaultShulkerType {
         obj.addProperty("item",item);
         obj.addProperty("color","#"+color);
         obj.addProperty("type",MODID + ":"+ type);
+        if (craftingItem != null)
+            obj.addProperty("crafting_item",craftingItem);
         return GSON.toJson(obj);
     }
 

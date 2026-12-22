@@ -120,6 +120,10 @@ public class LazyIngredient {
         return type == that.type && Objects.equals(id, that.id) && Objects.equals(components, that.components);
     }
 
+    public boolean isEmpty(){
+        return this == EMPTY || isConsideredEmptyWithoutTags();
+    }
+
     @Override
     public int hashCode() {
         return Objects.hash(type, id, components);

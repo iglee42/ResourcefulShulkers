@@ -19,7 +19,7 @@ import java.util.Optional;
 
 public class ShulkerDefinition implements IShulkerDefinition {
 
-    public static final ShulkerDefinition EMPTY = new ShulkerDefinition(RSIds.id("empty"), "Empty", LazyIngredient.EMPTY, null, null, 0xFFFFFF, RSIds.id("elemental")){
+    public static final ShulkerDefinition EMPTY = new ShulkerDefinition(RSIds.id("empty"), "Empty", LazyIngredient.EMPTY, null, null, 0xFFFFFF, RSIds.id("elemental"), null){
         @Override
         public @NotNull IRegisteredShulker registration() {
             return new RegisteredShulker(this);
@@ -34,8 +34,9 @@ public class ShulkerDefinition implements IShulkerDefinition {
                     ResourceLocation.CODEC.optionalFieldOf("texture").forGetter(def -> Optional.ofNullable(def.texture)),
                     ResourceLocation.CODEC.optionalFieldOf("box_texture").forGetter(def -> Optional.ofNullable(def.boxTexture)),
                     RSExtraCodecs.COLOR.fieldOf("color").forGetter(ShulkerDefinition::color),
-                    ResourceLocation.CODEC.fieldOf("type").forGetter(ShulkerDefinition::typeId)
-            ).apply(instance, (id, name, item, texture, boxTexture, color, type) -> new ShulkerDefinition(id, name, item, texture.orElse(null), boxTexture.orElse(null), color, type))
+                    ResourceLocation.CODEC.fieldOf("type").forGetter(ShulkerDefinition::typeId),
+                    LazyIngredient.CODEC.optionalFieldOf("crafting_item", LazyIngredient.EMPTY).forGetter(def -> Optional.ofNullable(def.craftingItem).orElse(LazyIngredient.EMPTY))
+            ).apply(instance, (id, name, item, texture, boxTexture, color, type, craftingItem) -> new ShulkerDefinition(id, name, item, texture.orElse(null), boxTexture.orElse(null), color, type, craftingItem))
     );
     private final ResourceLocation id;
     private final String name;
@@ -44,11 +45,12 @@ public class ShulkerDefinition implements IShulkerDefinition {
     private final @Nullable ResourceLocation boxTexture;
     private final int color;
     private final ResourceLocation type;
+    private final @Nullable LazyIngredient craftingItem;
 
     public ShulkerDefinition(ResourceLocation id, String name, LazyIngredient item,
                              @Nullable ResourceLocation texture,
                              @Nullable ResourceLocation boxTexture, int color,
-                             ResourceLocation type) {
+                             ResourceLocation type, @Nullable LazyIngredient craftingItem) {
         this.id = id;
         this.name = name;
         this.item = item;
@@ -56,6 +58,7 @@ public class ShulkerDefinition implements IShulkerDefinition {
         this.boxTexture = boxTexture;
         this.color = color;
         this.type = type;
+        this.craftingItem = craftingItem;
     }
 
     @Override
@@ -103,6 +106,11 @@ public class ShulkerDefinition implements IShulkerDefinition {
     }
 
     @Override
+    public @NotNull LazyIngredient craftingItem() {
+        return craftingItem != null && !craftingItem.isEmpty() ? craftingItem : item;
+    }
+
+    @Override
     public boolean equals(Object obj) {
         if (obj == this) return true;
         if (obj == null || obj.getClass() != this.getClass()) return false;
@@ -113,12 +121,13 @@ public class ShulkerDefinition implements IShulkerDefinition {
                 Objects.equals(this.texture, that.texture) &&
                 Objects.equals(this.boxTexture, that.boxTexture) &&
                 this.color == that.color &&
-                Objects.equals(this.type, that.type);
+                Objects.equals(this.type, that.type) &&
+                Objects.equals(this.craftingItem, that.craftingItem);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, item, texture, boxTexture, color, type);
+        return Objects.hash(id, name, item, texture, boxTexture, color, type, craftingItem);
     }
 
     @Override
@@ -130,7 +139,8 @@ public class ShulkerDefinition implements IShulkerDefinition {
                 "texture=" + texture + ", " +
                 "boxTexture=" + boxTexture + ", " +
                 "color=" + color + ", " +
-                "type=" + type + ']';
+                "type=" + type + ", " +
+                "craftingItem=" + craftingItem + ']';
     }
 
 }

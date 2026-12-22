@@ -29,7 +29,7 @@ public class RecipesGenerator {
     public static void generate() {
         if (RSCommonConfig.GENERATE_RESOURCE_RECIPES.get())
             ShulkersManager.forEachShulker(shulker -> {
-                if (shulker.definition().item().isConsideredEmptyWithoutTags()) return;
+                if (shulker.definition().craftingItem().isEmpty()) return;
                 shulker(shulker.definition());
                 generatingBox(shulker.definition());
             });
@@ -53,7 +53,7 @@ public class RecipesGenerator {
             recipe.addProperty("result_entity",getShulkerId(shulker.registration().entityType()));
             JsonArray ingredients = new JsonArray();
             for (int i = 0; i < 4; i++) {
-                ingredients.add(Ingredient.CODEC_NONEMPTY.encodeStart(JsonOps.INSTANCE,shulker.item().getIngredient()).getOrThrow());
+                ingredients.add(Ingredient.CODEC_NONEMPTY.encodeStart(JsonOps.INSTANCE,shulker.craftingItem().getIngredient()).getOrThrow());
             }
             for (int i = 0; i < 4; i++) {
                 ingredients.add(Ingredient.CODEC_NONEMPTY.encodeStart(JsonOps.INSTANCE,Ingredient.of(shulker.type().registration().essenceItem().get())).getOrThrow());
@@ -107,7 +107,7 @@ public class RecipesGenerator {
             recipe.add("result_nbt",nbts);
             JsonArray ingredients = new JsonArray();
             for (int i = 0; i < 2; i++) {
-                ingredients.add(Ingredient.CODEC_NONEMPTY.encodeStart(JsonOps.INSTANCE,shulker.item().getIngredient()).getOrThrow());
+                ingredients.add(Ingredient.CODEC_NONEMPTY.encodeStart(JsonOps.INSTANCE,shulker.craftingItem().getIngredient()).getOrThrow());
             }
             for (int i = 0; i < 2; i++) {
                 ingredients.add(Ingredient.CODEC_NONEMPTY.encodeStart(JsonOps.INSTANCE,Ingredient.of(shulker.registration().shell().get())).getOrThrow());
