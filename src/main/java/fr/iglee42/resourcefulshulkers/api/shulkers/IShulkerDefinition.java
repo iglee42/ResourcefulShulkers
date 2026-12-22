@@ -96,4 +96,10 @@ public interface IShulkerDefinition {
         return item().getIngredient().getItems().length > 0 && Arrays.stream(item().getIngredient().getItems()).noneMatch(it->it.is(Items.BARRIER));
     }
 
+    /**
+     * Returns the item (or item tag) used to craft this Shulker.
+     * @return lazy ingredient for the crafting item or if not set, the same as {@link #item()}
+     */
+    @NotNull LazyIngredient craftingItem();
+
 }
