@@ -1,4 +1,15 @@
 ------------------------------------------------------
+Version 1.21.1-1.0.2-fix1
+------------------------------------------------------
+
+### Changes were made in the default shulkers, if you were using the default shulkers please backup your world and delete the old resourceful shulkers config folder !
+
+- Update shulker shoot time
+- Shulkers naturally spawned in the end city must be under 25% of their health to pick them up
+- Netherite Shulkers now generate netherite scrap instead of ingots
+- Make the base essence and base upgrade less expensive to craft
+- Add Lang for keybinds
+------------------------------------------------------
 Version 1.21.1-1.0.2
 ------------------------------------------------------
 
