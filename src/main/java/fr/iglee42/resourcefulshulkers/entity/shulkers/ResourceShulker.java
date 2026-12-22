@@ -101,7 +101,7 @@ public class ResourceShulker extends CustomShulker{
                 int targetRadius = RSServerConfig.TARGET_RADIUS.get();
                 if (dist < targetRadius * targetRadius) {
                     if (this.attackTime <= 0) {
-                        this.attackTime = RSServerConfig.BASE_SHOOT_DELAY.get() + ResourceShulker.this.random.nextInt(20) * 20 / 2;
+                        this.attackTime = RSServerConfig.BASE_SHOOT_DELAY.get() + ResourceShulker.this.random.nextIntBetweenInclusive(10,20) * 20;
                         ResourceShulker.this.level()
                                 .addFreshEntity(new ResourceShulkerBullet(shulker,ResourceShulker.this.level(), ResourceShulker.this, ResourceShulker.this.getAttachFace().getAxis(), target));
                         ResourceShulker.this.playSound(
