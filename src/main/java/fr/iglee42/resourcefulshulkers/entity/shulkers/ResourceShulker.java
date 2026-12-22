@@ -109,7 +109,7 @@ public class ResourceShulker extends CustomShulker{
                         );
                     }
                 } else {
-                    ResourceShulker.this.setTarget(null);
+                    ResourceShulker.this.setBlockTarget(null);
                 }
 
                 super.tick();

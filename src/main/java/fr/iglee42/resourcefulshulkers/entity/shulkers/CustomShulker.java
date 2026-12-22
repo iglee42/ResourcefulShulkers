@@ -69,6 +69,13 @@ public abstract class CustomShulker extends Shulker {
     protected void hitByShulkerBullet() {
     }
 
+    @Override
+    public void remove(RemovalReason reason) {
+        if (target != null && level().getBlockEntity(target) instanceof PurpurTargetBlockEntity be)
+            be.setOwnerUUID(null);
+        super.remove(reason);
+    }
+
     protected class FindTarget extends Goal {
 
         private final int randomInterval;
@@ -186,13 +193,13 @@ public abstract class CustomShulker extends Shulker {
         }
 
         public boolean canUse() {
-            return CustomShulker.this.getTarget() == null &&
+            return CustomShulker.this.getBlockTarget() == null &&
                     CustomShulker.this.random.nextInt(reducedTickDelay(40)) == 0 &&
                     CustomShulker.this.canStayAt(CustomShulker.this.blockPosition(), CustomShulker.this.getAttachFace());
         }
 
         public boolean canContinueToUse() {
-            return CustomShulker.this.getTarget() == null && this.peekTime > 0;
+            return CustomShulker.this.getBlockTarget() == null && this.peekTime > 0;
         }
 
         public void start() {
@@ -201,7 +208,7 @@ public abstract class CustomShulker extends Shulker {
         }
 
         public void stop() {
-            if (CustomShulker.this.getTarget() == null) {
+            if (CustomShulker.this.getBlockTarget() == null) {
                 CustomShulker.this.setRawPeekAmount(0);
             }
 
