@@ -22,7 +22,7 @@ public class RSRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, RSItems.BASE_ESSENCE.get())
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, RSItems.BASE_ESSENCE.get(), 2)
                 .pattern(" D ")
                 .pattern("IBI")
                 .pattern(" D ")
@@ -64,7 +64,7 @@ public class RSRecipeProvider extends RecipeProvider {
                 .unlockedBy("has", has(Items.END_STONE_BRICKS))
                 .save(output);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, RSItems.UPGRADE_BASE.get())
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, RSItems.UPGRADE_BASE.get(), 2)
                 .pattern(" E ")
                 .pattern("ESE")
                 .pattern(" E ")
