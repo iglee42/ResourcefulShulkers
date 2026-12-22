@@ -77,5 +77,8 @@ public class RSLangProvider extends LanguageProvider {
 
         add("message.resoucefulshulkers.obstructed_block", "Position obstructed by block ! Clear a 3x3x3 area.");
         add("message.resoucefulshulkers.obstructed_entity", "Position obstructed by entity ! Clear a 3x3x3 area.");
+
+        add("key.resourcefulshulkers.category", "Resourceful Shulkers");
+        add("key.resourcefulshulkers.toggle_aura_bar", "Toggle Aura Bar");
     }
 }
