@@ -13,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nonnull;
 import java.util.List;
-import java.util.function.BooleanSupplier;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
@@ -27,27 +26,24 @@ public class ChooseItemButton extends AbstractWidget {
     private final int slot;
     private final Supplier<List<ItemStack>> items;
     private final IntSupplier selectedIndex;
-    private final BooleanSupplier enabled;
     private final Opener opener;
 
     public ChooseItemButton(int x, int y, int slot, Supplier<List<ItemStack>> items, IntSupplier selectedIndex,
-                            BooleanSupplier enabled, Opener opener) {
+                            Opener opener) {
         super(x, y, SIZE, SIZE, Component.empty());
         this.slot = slot;
         this.items = items;
         this.selectedIndex = selectedIndex;
-        this.enabled = enabled;
         this.opener = opener;
     }
 
     public static ChooseItemButton forGeneratingBox(int x, int y, GeneratingBoxBlockEntity be) {
-        return new ChooseItemButton(x, y, 0, be::availableItems, be::getItemIndex, () -> !be.isAccelerated(),
+        return new ChooseItemButton(x, y, 0, be::availableItems, be::getItemIndex,
                 (s, anchorX, anchorY) -> ChooseItemScreen.open(be, anchorX, anchorY));
     }
 
     @Override
     protected void renderWidget(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        if (!enabled.getAsBoolean()) return;
         List<ItemStack> stacks = items.get();
         if (stacks.isEmpty()) return;
         graphics.blit(SLOT_TEXTURE, getX(), getY(), 0, 0, SIZE, SIZE, SIZE, SIZE);
@@ -63,7 +59,6 @@ public class ChooseItemButton extends AbstractWidget {
 
     @Override
     public void onClick(double mouseX, double mouseY) {
-        if (!enabled.getAsBoolean()) return;
         opener.open(slot, getX() + width + PICKER_GAP, getY());
     }
 
