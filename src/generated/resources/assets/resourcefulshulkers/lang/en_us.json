@@ -65,7 +65,7 @@
   "tag.item.resourcefulshulkers.essences": "Essences",
   "tag.item.resourcefulshulkers.shulker_shells": "Shulker Shells",
   "tag.item.resourcefulshulkers.shulkers": "Shulkers",
-  "tooltip.resourcefulshulkers.duplication_upgrade": "Allows your _trainer_ to _create_ a new shulker. _%s%%_ chance per upgrade",
+  "tooltip.resourcefulshulkers.duplication_upgrade": "Allows your _trainer_ to _create_ a new shulker. _%s%%_ chance to obtain a _duplication point_ per upgrade",
   "tooltip.resourcefulshulkers.durability_upgrade": "Reduces the chance of _durability loss_ by _%s%%_",
   "tooltip.resourcefulshulkers.end_city": "A powerful block that can hold _%s shulkers_ and _generate_ items",
   "tooltip.resourcefulshulkers.head": "Try it on your head !",

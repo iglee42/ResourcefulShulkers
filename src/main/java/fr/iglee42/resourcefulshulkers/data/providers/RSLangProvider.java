@@ -59,7 +59,7 @@ public class RSLangProvider extends LanguageProvider {
         add("tooltip.resourcefulshulkers.durability_upgrade", "Reduces the chance of _durability loss_ by _%s%%_");
         add("tooltip.resourcefulshulkers.quantity_upgrade", "Increases the _amount_ of items generated");
         add("tooltip.resourcefulshulkers.shell_upgrade", "Increases the amount of _durability_ given when repearing a box");
-        add("tooltip.resourcefulshulkers.duplication_upgrade", "Allows your _trainer_ to _create_ a new shulker. _%s%%_ chance per upgrade");
+        add("tooltip.resourcefulshulkers.duplication_upgrade", "Allows your _trainer_ to _create_ a new shulker. _%s%%_ chance to obtain a _duplication point_ per upgrade");
 
         add("tooltip.resourcefulshulkers.purpur_target","_Resource Shulkers_ will _automatically target_ this block");
         add("tooltip.resourcefulshulkers.purpur_target.1","_Shulker Bullets_ that hit this block will _drop_ a _shell_");
