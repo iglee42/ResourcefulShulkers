@@ -62,12 +62,10 @@ public class ChooseItemScreen extends Screen {
     }
 
     public static boolean open(GeneratingBoxBlockEntity be, int anchorX, int anchorY) {
-        if (be.isAccelerated()) return false;
         return open(be.getBlockPos(), 0, be.availableItems(), anchorX, anchorY);
     }
 
     public static boolean open(EndCityBlockEntity be, int shulkerSlot, int anchorX, int anchorY) {
-        if (be.isAccelerated()) return false;
         return open(be.getBlockPos(), shulkerSlot, be.availableItemsForSlot(shulkerSlot), anchorX, anchorY);
     }
 
