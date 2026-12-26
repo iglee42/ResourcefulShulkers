@@ -2,8 +2,11 @@ package fr.iglee42.resourcefulshulkers.shulkers;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
@@ -19,7 +22,15 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.FileAlreadyExistsException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.Consumer;
 
@@ -43,8 +54,13 @@ public final class ShulkersManager {
     public static void load(){
         SHULKERS.clear();
         File shulkersDirectory = FMLPaths.CONFIGDIR.get().resolve(RSIds.MODID + "/shulkers/").toFile();
+        boolean newDirectory = !shulkersDirectory.exists();
         if (!shulkersDirectory.exists()) {
             createShulkerDirectory(shulkersDirectory);
+        }
+        Set<String> lockedFiles = loadLockedFiles(shulkersDirectory.toPath().getParent().resolve("shulker_lock.json"));
+        if (lockedFiles != null) {
+            updateDefaultShulkers(shulkersDirectory.toPath(), lockedFiles, newDirectory);
         }
         File[] files = shulkersDirectory.listFiles((file) -> file.getName().endsWith(".json"));
         if (files == null) {
@@ -100,22 +116,58 @@ public final class ShulkersManager {
     private static void createShulkerDirectory(File directory) {
         if (directory.mkdirs()) {
             ResourcefulShulkers.LOGGER.info("Created shulkers directory at: {}", directory.getAbsolutePath());
-            addDefaultShulkers(directory);
         } else {
             ResourcefulShulkers.LOGGER.error("Failed to create shulkers directory at: {}", directory.getAbsolutePath());
         }
 
     }
 
-    private static void addDefaultShulkers(File directory){
-        for (DefaultShulkerType type : DefaultShulkerType.values()) {
-            try(FileWriter writer = new FileWriter(new File(directory, type.name().toLowerCase() + ".json"))) {
-                writer.write(type.toJson());
-                ResourcefulShulkers.LOGGER.info("Added default shulker: {}", type.name().toLowerCase());
-            } catch (Exception e) {
-                ResourcefulShulkers.LOGGER.error("Failed to add default shulker: {}", type.name().toLowerCase(), e);
+    private static @Nullable Set<String> loadLockedFiles(Path lockFile) {
+        try {
+            try {
+                Files.writeString(lockFile, "[]\n", StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW);
+            } catch (FileAlreadyExistsException ignored) {
+                // Existing lock files must be read without changing them.
             }
+            JsonElement root;
+            try (Reader reader = Files.newBufferedReader(lockFile, StandardCharsets.UTF_8)) {
+                root = JsonParser.parseReader(reader);
+            }
+            if (!root.isJsonArray()) throw new JsonParseException("Expected an array of shulker filenames");
+            Set<String> lockedFiles = new HashSet<>();
+            JsonArray entries = root.getAsJsonArray();
+            for (JsonElement entry : entries) {
+                if (!entry.isJsonPrimitive() || !entry.getAsJsonPrimitive().isString()) {
+                    throw new JsonParseException("Expected a shulker filename string");
+                }
+                lockedFiles.add(entry.getAsString());
+            }
+            return lockedFiles;
+        } catch (IOException | JsonParseException e) {
+            ResourcefulShulkers.LOGGER.error("Failed to read or create shulker lock file {}; default shulkers will not be updated", lockFile, e);
+            return null;
+        }
+    }
 
+    private static void updateDefaultShulkers(Path directory, Set<String> lockedFiles, boolean newDirectory){
+        for (DefaultShulkerType type : DefaultShulkerType.values()) {
+            String filename = type.name().toLowerCase(Locale.ROOT) + ".json";
+            Path file = directory.resolve(filename);
+            if (lockedFiles.contains(filename) || (!newDirectory && !Files.exists(file))) continue;
+            try {
+                String json = type.toJson();
+                if (Files.exists(file) && Files.readString(file, StandardCharsets.UTF_8).equals(json)) continue;
+                Path temporaryFile = Files.createTempFile(directory, filename, ".tmp");
+                try {
+                    Files.writeString(temporaryFile, json, StandardCharsets.UTF_8);
+                    Files.move(temporaryFile, file, StandardCopyOption.REPLACE_EXISTING);
+                } finally {
+                    Files.deleteIfExists(temporaryFile);
+                }
+                ResourcefulShulkers.LOGGER.info("Updated default shulker: {}", filename);
+            } catch (IOException e) {
+                ResourcefulShulkers.LOGGER.error("Failed to update default shulker: {}", filename, e);
+            }
         }
     }
 
