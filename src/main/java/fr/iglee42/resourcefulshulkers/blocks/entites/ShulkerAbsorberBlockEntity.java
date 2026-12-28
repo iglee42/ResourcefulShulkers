@@ -84,7 +84,8 @@ public class ShulkerAbsorberBlockEntity extends SecondBlockEntity {
             if (progress == RSServerConfig.ABSORBER_DURATION.get()){
                 manager.insertAura(blockPos, RSServerConfig.ABSORBER_AURA.get(), false);
                 getCurrentTarget().remove(Entity.RemovalReason.KILLED);
-                Block.popResource(level,blockPos.above(),new ItemStack(RSItems.SHULKER_HEAD.get()));
+                        ItemStack output = level.random.nextFloat() > 0.5f ? new ItemStack(RSItems.SHULKER_HEAD.get()) : new ItemStack(Items.SHULKER_SHELL, level.random.nextIntBetweenInclusive(1,2));
+                Block.popResource(level,blockPos.above(),output);
                 progress = 0;
             }
         } else {
