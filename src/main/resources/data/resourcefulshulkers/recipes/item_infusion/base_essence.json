@@ -1,0 +1,31 @@
+{
+  "type": "resourcefulshulkers:item_infusion",
+  "aura": 3000,
+  "base_entity": "minecraft:shulker",
+  "result_entity": "minecraft:item",
+  "result_nbt": {
+    "Item": {
+      "id": "resourcefulshulkers:base_essence",
+      "Count": 8
+    }
+  },
+  "pedestal_ingredients": [
+    {
+      "item": "resourcefulshulkers:base_essence"
+    },{
+      "item": "resourcefulshulkers:shulker_head"
+    },{
+      "item": "resourcefulshulkers:shulker_head"
+    },{
+      "item": "resourcefulshulkers:shulker_head"
+    },{
+      "item": "resourcefulshulkers:shulker_head"
+    },{
+      "item": "igleelib:blaze_shard"
+    },{
+      "tag": "forge:gems/diamond"
+    },{
+      "tag": "forge:ingots/iron"
+    }
+  ]
+}

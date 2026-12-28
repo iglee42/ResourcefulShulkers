@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "resourcefulshulkers:shulker_head"
+    },
+    "S": {
+      "item": "minecraft:shulker_shell"
+    }
+  },
+  "pattern": [
+    "S",
+    "H",
+    "S"
+  ],
+  "result": {
+    "item": "resourcefulshulkers:shulker"
+  },
+  "show_notification": true
+}

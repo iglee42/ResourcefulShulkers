@@ -11,6 +11,7 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.common.Tags;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
@@ -71,6 +72,15 @@ public class RSRecipeProvider extends RecipeProvider {
                 .define('S', Items.SMOOTH_STONE)
                 .define('E', RSItems.BASE_ESSENCE.get())
                 .unlockedBy("has", has(RSItems.BASE_ESSENCE.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, RSItems.SHULKER.get())
+                .pattern("S")
+                .pattern("H")
+                .pattern("S")
+                .define('S', Items.SHULKER_SHELL)
+                .define('H', RSItems.SHULKER_HEAD.get())
+                .unlockedBy("has", has(RSItems.SHULKER_HEAD.get()))
                 .save(output);
     }
 }
