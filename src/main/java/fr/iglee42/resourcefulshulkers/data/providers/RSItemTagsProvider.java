@@ -3,24 +3,23 @@ package fr.iglee42.resourcefulshulkers.data.providers;
 import fr.iglee42.resourcefulshulkers.RSIds;
 import fr.iglee42.resourcefulshulkers.registries.RSItems;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
+import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
 import static fr.iglee42.resourcefulshulkers.registries.RSTags.Items.*;
 
-public class RSItemTagsProvider extends IntrinsicHolderTagsProvider<Item> {
+public class RSItemTagsProvider extends ItemTagsProvider {
 
 
-    public RSItemTagsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries, @Nullable ExistingFileHelper fileHelper) {
-        super(packOutput, Registries.ITEM, registries, (it) -> it.builtInRegistryHolder().key(), RSIds.MODID, fileHelper);
+    public RSItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries, CompletableFuture<TagLookup<Block>> blocks, ExistingFileHelper helper) {
+        super(output, registries, blocks, RSIds.MODID, helper);
     }
 
     @Override
