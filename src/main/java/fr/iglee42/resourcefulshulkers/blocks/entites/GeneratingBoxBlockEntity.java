@@ -39,6 +39,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -336,12 +337,12 @@ public class GeneratingBoxBlockEntity extends SecondBlockEntity implements MenuP
     }
 
     public AABB getBoundingBox(BlockState state) {
-        return Shulker.getProgressAabb(Direction.UP, 0.5F * this.getAnimationProgress(1.0F));
+        return Shulker.getProgressAabb(state.getValue(GeneratingBoxBlock.FACING), 0.5F * this.getAnimationProgress(1.0F));
     }
 
     private void moveCollidedEntities(Level level, BlockPos pos, BlockState state) {
         if (state.getBlock() instanceof GeneratingBoxBlock) {
-            Direction direction = Direction.UP;
+            Direction direction = state.getValue(GeneratingBoxBlock.FACING);
             AABB aabb = Shulker.getProgressDeltaAabb(direction, this.animationProgressOld, this.animationProgress).move(pos);
             List<Entity> list = level.getEntities(null, aabb);
             if (!list.isEmpty()) {

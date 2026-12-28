@@ -3,6 +3,7 @@ package fr.iglee42.resourcefulshulkers.client.blockentites;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import fr.iglee42.resourcefulshulkers.RSIds;
+import fr.iglee42.resourcefulshulkers.blocks.GeneratingBoxBlock;
 import fr.iglee42.resourcefulshulkers.blocks.entites.GeneratingBoxBlockEntity;
 import fr.iglee42.resourcefulshulkers.utils.RSColors;
 import net.minecraft.client.model.ShulkerModel;
@@ -17,6 +18,8 @@ import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.Direction;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
+import net.minecraft.world.level.block.state.BlockState;
 
 @OnlyIn(Dist.CLIENT)
 public class GeneratingBoxRenderer implements BlockEntityRenderer<GeneratingBoxBlockEntity> {
@@ -29,10 +32,18 @@ public class GeneratingBoxRenderer implements BlockEntityRenderer<GeneratingBoxB
    public void render(GeneratingBoxBlockEntity entity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
       Material material = new Material(Sheets.SHULKER_SHEET, entity.definition().boxTexture());
       boolean isDyeShulker = entity.definition().id().equals(RSIds.id("dye"));
+      Direction direction = Direction.UP;
+      if (entity.hasLevel()) {
+         BlockState blockstate = entity.getLevel().getBlockState(entity.getBlockPos());
+         if (blockstate.getBlock() instanceof GeneratingBoxBlock) {
+            direction = blockstate.getValue(GeneratingBoxBlock.FACING);
+         }
+      }
       poseStack.pushPose();
       poseStack.translate(0.5F, 0.5F, 0.5F);
       float f = 0.9995F;
       poseStack.scale(f, f, f);
+      poseStack.mulPose(direction.getRotation());
       poseStack.scale(1.0F, -1.0F, -1.0F);
       poseStack.translate(0.0F, -1.0F, 0.0F);
       ModelPart modelpart = this.model.getLid();

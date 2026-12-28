@@ -8,19 +8,22 @@ import fr.iglee42.resourcefulshulkers.registries.RSBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.piglin.PiglinAi;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -30,6 +33,8 @@ import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
 
 public class GeneratingBoxBlock extends BaseEntityBlock {
+
+    public static final EnumProperty<Direction> FACING = DirectionalBlock.FACING;
 
     private final IShulkerDefinition shulker;
 
@@ -43,6 +48,7 @@ public class GeneratingBoxBlock extends BaseEntityBlock {
                 .pushReaction(PushReaction.DESTROY)
                 .isRedstoneConductor((blockState, blockGetter, blockPos) -> true));
         this.shulker = shulker;
+        registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.UP));
     }
 
     private static boolean statePredicate(BlockState blockState,BlockGetter blockGetter,BlockPos blockPos){
@@ -57,6 +63,17 @@ public class GeneratingBoxBlock extends BaseEntityBlock {
     public PushReaction getPistonPushReaction(BlockState state) {
         return PushReaction.DESTROY;
     }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext p_56198_) {
+        return this.defaultBlockState().setValue(FACING, p_56198_.getClickedFace());
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_56249_) {
+        p_56249_.add(FACING);
+    }
+
 
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         if (!(level.getBlockEntity(pos) instanceof GeneratingBoxBlockEntity be)) return Shapes.block();
@@ -109,5 +126,15 @@ public class GeneratingBoxBlock extends BaseEntityBlock {
             be.setDurability(it.getDurability(stack));
             be.setItemIndex(it.getItemIndex(stack));
         }
+    }
+
+    @Override
+    public BlockState rotate(BlockState p_56243_, Rotation p_56244_) {
+        return p_56243_.setValue(FACING, p_56244_.rotate(p_56243_.getValue(FACING)));
+    }
+
+    @Override
+    public BlockState mirror(BlockState p_56240_, Mirror p_56241_) {
+        return p_56240_.rotate(p_56241_.getRotation(p_56240_.getValue(FACING)));
     }
 }
