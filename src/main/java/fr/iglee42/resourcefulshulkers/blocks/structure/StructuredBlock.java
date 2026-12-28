@@ -36,12 +36,12 @@ public abstract class StructuredBlock extends Block implements EntityBlock {
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
         if (!validatePlacement(ctx, false)) {
             if (!ctx.getLevel().isClientSide && ctx.getPlayer() != null)
-                ctx.getPlayer().displayClientMessage(Component.translatable("message.resoucefulshulkers.obstructed_block").withStyle(ChatFormatting.RED), true);
+                ctx.getPlayer().displayClientMessage(Component.translatable("message.resourcefulshulkers.obstructed_block").withStyle(ChatFormatting.RED), true);
             return null;
         }
         if (!validatePlacement(ctx, true)) {
             if (!ctx.getLevel().isClientSide && ctx.getPlayer() != null)
-                ctx.getPlayer().displayClientMessage(Component.translatable("message.resoucefulshulkers.obstructed_entity").withStyle(ChatFormatting.RED), true);
+                ctx.getPlayer().displayClientMessage(Component.translatable("message.resourcefulshulkers.obstructed_entity").withStyle(ChatFormatting.RED), true);
             return null;
         }
         return defaultBlockState();

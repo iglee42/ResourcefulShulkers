@@ -75,8 +75,8 @@ public class RSLangProvider extends LanguageProvider {
         add("tooltip.resourcefulshulkers.end_city", "A powerful block that can hold _%s shulkers_ and _generate_ items");
         add("tooltip.resourcefulshulkers.shulker_trainer", "A powerful block that can hold _%s shulkers_ and _help_ them to produce shells");
 
-        add("message.resoucefulshulkers.obstructed_block", "Position obstructed by block ! Clear a 3x3x3 area.");
-        add("message.resoucefulshulkers.obstructed_entity", "Position obstructed by entity ! Clear a 3x3x3 area.");
+        add("message.resourcefulshulkers.obstructed_block", "Position obstructed by block ! Clear a 3x3x3 area.");
+        add("message.resourcefulshulkers.obstructed_entity", "Position obstructed by entity ! Clear a 3x3x3 area.");
         add("message.resourcefulshulkers.shulker_pickup_too_high_health", "This shulker is too healthy to be picked up ! You need to damage it first.");
 
         add("key.resourcefulshulkers.category", "Resourceful Shulkers");
