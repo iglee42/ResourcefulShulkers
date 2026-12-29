@@ -68,7 +68,7 @@ public enum DefaultShulkerType {
     BRONZE("#c:ingots/bronze","E98C54","sky",ChatFormatting.GOLD, "#c:storage_blocks/bronze"),
     CERTUS_QUARTZ("#c:gems/certus_quartz","9CD3FF","sky",ChatFormatting.AQUA, "#c:storage_blocks/certus_quartz"),
     CONSTANTAN("#c:ingots/constantan","974F40","sky",ChatFormatting.GOLD, "#c:storage_blocks/constantan"),
-    DEMONITE("#c:ingots/hellforged","68A19B","sky",ChatFormatting.DARK_AQUA, "#c:storage_blocks/hellforged"),
+    DEMONITE("#c:raw_materials/hellforged","68A19B","sky",ChatFormatting.DARK_AQUA, "#c:storage_blocks/hellforged"),
     DYE("#c:dyes","FFFFFF","sky",ChatFormatting.WHITE),
     ELECTRUM("#c:ingots/electrum","E2BB75","sky",ChatFormatting.YELLOW, "#c:storage_blocks/electrum"),
     EVOKER(Items.TOTEM_OF_UNDYING,"1E1F24","sky",ChatFormatting.GRAY),
