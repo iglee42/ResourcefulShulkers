@@ -1,4 +1,21 @@
 ------------------------------------------------------
+Version 1.20.1-1.0.3
+------------------------------------------------------
+
+- Shulkers crafts have been rebalanced to be more expensive:
+- Duplication upgrade tooltip is now more clear
+- Add a lock system for default shulkers to prevent them from being updated
+- Add mineable pickaxe tag to some blocks
+- Generating box can now be placed on walls and ceilings
+- Shulker absorber now drops either a shulker head or 1-2 shulker shells
+- Add new recipe to make the mod easier:
+    - A shulker can be crafted with a head and 2 shells
+    - Base essence can be crafted with shulker heads
+- Fix disconnection on login after using the infusion recipes
+- Fix the extraction of new shulkers from the trainer
+- Shulker will now give raw material when possible instead of ingots
+- Add Fluorite, Arcane Crystal & Knightslime Shulkers
+------------------------------------------------------
 Version 1.20.1-1.0.2-fix1
 ------------------------------------------------------
 
