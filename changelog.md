@@ -11,6 +11,8 @@ Version 1.21.1-1.0.3
 - Add new recipe to make the mod easier:
     - A shulker can be crafted with a head and 2 shells
     - Base essence can be crafted with shulker heads
+- Shulker will now give raw material when possible instead of ingots
+- Add Fluorite, Arcane Crystal & Knightslime Shulkers
 ------------------------------------------------------
 Version 1.21.1-1.0.2-fix1
 ------------------------------------------------------
