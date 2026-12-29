@@ -62,6 +62,7 @@ public enum DefaultShulkerType {
     // Sky
     AMETHYST_BRONZE("#forge:ingots/amethyst_bronze","B16AAD","sky",ChatFormatting.LIGHT_PURPLE,"#forge:storage_blocks/amethyst_bronze"),
     AQUAMARINE("#forge:gems/aquamarine","3A7A99","sky",ChatFormatting.DARK_AQUA,"#forge:storage_blocks/aquamarine"),
+    ARCANE_CRYSTAL("#forge:gems/arcane_crystal","728B95","sky",ChatFormatting.LIGHT_PURPLE,"#forge:storage_blocks/arcane_crystal"),
     BRASS("#forge:ingots/brass","EEC168","sky",ChatFormatting.GOLD,"#forge:storage_blocks/brass"),
     //BREEZE(Items.BREEZE_ROD,"958DD3","sky",ChatFormatting.AQUA),
     BRONZE("#forge:ingots/bronze","E98C54","sky",ChatFormatting.GOLD,"#forge:storage_blocks/bronze"),
@@ -72,8 +73,10 @@ public enum DefaultShulkerType {
     ELECTRUM("#forge:ingots/electrum","E2BB75","sky",ChatFormatting.YELLOW,"#forge:storage_blocks/electrum"),
     EVOKER(Items.TOTEM_OF_UNDYING,"1E1F24","sky",ChatFormatting.GRAY),
     FLUIX("#forge:gems/fluix","463D79","sky",ChatFormatting.DARK_PURPLE,"#forge:storage_blocks/fluix"),
+    FLORITE("#forge:gems/florite","BCD2C7","sky",ChatFormatting.WHITE,"#forge:storage_blocks/florite"),
     GUARDIAN(GUARDIAN_DROPS,"529983","sky",ChatFormatting.AQUA),
     KNIGHTMETAL("#forge:ingots/knightmetal","8E948B","sky",ChatFormatting.GRAY,"#forge:storage_blocks/knightmetal"),
+    KNIGHTSLIME("#forge:ingots/knightslime","202D5A","sky",ChatFormatting.DARK_PURPLE,"#forge:storage_blocks/knightslime"),
     LAPIS(Items.LAPIS_LAZULI,"193D7C","sky",ChatFormatting.DARK_BLUE,"minecraft:lapis_block"),
     PHANTOM(Items.PHANTOM_MEMBRANE,"495997","sky",ChatFormatting.DARK_BLUE),
     PIG_IRON("#forge:ingots/pig_iron","C87D82","sky",ChatFormatting.LIGHT_PURPLE,"#forge:storage_blocks/pig_iron"),
