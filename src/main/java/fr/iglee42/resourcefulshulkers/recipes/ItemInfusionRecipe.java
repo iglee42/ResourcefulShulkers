@@ -305,13 +305,10 @@ public class ItemInfusionRecipe implements Recipe<ShulkerInfuserInput>, ITickabl
 
         @Override
         public void toNetwork(FriendlyByteBuf buf, ItemInfusionRecipe recipe) {
-            if (recipe.baseEntity != null) {
-                buf.writeBoolean(true);
-                RSExtraCodecs.encodeHolderSet(buf,recipe.baseEntity,BuiltInRegistries.ENTITY_TYPE);
-            } else {
-                buf.writeBoolean(false);
-                buf.writeCollection(recipe.baseEntityValues, FriendlyByteBuf::writeUtf);
-            }
+            // Always send the raw values, even once baseEntity is resolved:
+            // a resolved HolderSet cannot be decoded by a client that is logging in.
+            buf.writeBoolean(false);
+            buf.writeCollection(recipe.baseEntityValues, FriendlyByteBuf::writeUtf);
             buf.writeCollection(recipe.pedestalsIngredients(), (b, i) -> i.toNetwork(b));
             buf.writeInt(recipe.auraConsumed());
             buf.writeNbt(recipe.resultNbt());

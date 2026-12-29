@@ -295,13 +295,10 @@ public class EnvironmentInfusionRecipe implements Recipe<ShulkerInfuserInput>, I
 
         @Override
         public void toNetwork(FriendlyByteBuf buf, EnvironmentInfusionRecipe recipe) {
-            if (recipe.baseEntity != null) {
-                buf.writeBoolean(true);
-                RSExtraCodecs.encodeHolderSet(buf,recipe.baseEntity,BuiltInRegistries.ENTITY_TYPE);
-            } else {
-                buf.writeBoolean(false);
-                buf.writeCollection(recipe.baseEntityValues, FriendlyByteBuf::writeUtf);
-            }
+            // Always send the raw values, even once baseEntity is resolved:
+            // a resolved HolderSet cannot be decoded by a client that is logging in.
+            buf.writeBoolean(false);
+            buf.writeCollection(recipe.baseEntityValues, FriendlyByteBuf::writeUtf);
             buf.writeCollection(recipe.allowedBiomesValues, FriendlyByteBuf::writeUtf);
             buf.writeRegistryIdUnsafe(ForgeRegistries.ITEMS, recipe.particle);
             buf.writeInt(recipe.auraConsumed());
