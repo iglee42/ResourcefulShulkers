@@ -75,7 +75,7 @@ public enum DefaultShulkerType {
     FLUIX("#c:gems/fluix","463D79","sky",ChatFormatting.DARK_PURPLE, "#c:storage_blocks/fluix"),
     GUARDIAN(GUARDIAN_DROPS,"529983","sky",ChatFormatting.AQUA),
     KNIGHTMETAL("#c:ingots/knightmetal","8E948B","sky",ChatFormatting.GRAY, "#c:storage_blocks/knightmetal"),
-    LAPIS(Items.LAPIS_LAZULI,"193D7C","sky",ChatFormatting.DARK_BLUE, "minecraft:lapis_lazuli_block"),
+    LAPIS(Items.LAPIS_LAZULI,"193D7C","sky",ChatFormatting.DARK_BLUE, "minecraft:lapis_block"),
     PHANTOM(Items.PHANTOM_MEMBRANE,"495997","sky",ChatFormatting.DARK_BLUE),
     PIG_IRON("#c:ingots/pig_iron","C87D82","sky",ChatFormatting.LIGHT_PURPLE, "#c:storage_blocks/pig_iron"),
     QUEENS_SLIME("#c:ingots/queens_slime","38661A","sky",ChatFormatting.DARK_GREEN, "#c:storage_blocks/queens_slime"),
